@@ -1355,7 +1355,8 @@ a.yt-card { text-decoration: none; }
 .more-videos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #111; }
 .more-videos p { margin: 0; padding: 0.7rem 0.85rem 0.85rem; font-size: var(--label); }
 .page-footer-links { margin-top: 0.6rem; }
-.page-footer-links a { color: inherit; }
+.page-footer-links a { color: inherit; text-decoration: none; }
+.page-footer-links a:hover { color: var(--red); }
 @media (max-width: 799px) {
   .page-hero { min-height: 20rem; }
   .page-hero .wrap { padding: 4.2rem 0 2rem; }
