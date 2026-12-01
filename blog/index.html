@@ -70,8 +70,6 @@
         <a href="/#see-the-vibe">Videos</a>
         <a href="/#services">Services</a>
         <a href="/#effects">Effects</a>
-        <a href="/blog/">Recaps</a>
-        <a href="/service-areas/">Cities</a>
         <a class="btn btn-primary" href="/#book">Book DSG</a>
       </nav>
     </div>
@@ -91,7 +89,6 @@
     <section class="page-section">
       <div class="wrap">
         <div class="blog-toolbar" role="group" aria-label="Filter recaps"><button type="button" data-cat="all" aria-pressed="true">All</button><button type="button" data-cat="weddings" aria-pressed="false">weddings</button><button type="button" data-cat="baraats" aria-pressed="false">baraats</button><button type="button" data-cat="festivals" aria-pressed="false">festivals</button><button type="button" data-cat="parties" aria-pressed="false">parties</button><button type="button" data-cat="corporate" aria-pressed="false">corporate</button><button type="button" data-cat="production" aria-pressed="false">production</button></div>
-              <h2 class="blog-year">On the channel in 2026</h2>
       <div class="blog-grid">
         <a class="blog-card" data-cat="weddings" href="/blog/72-hour-wedding-takeover-at-the-bruce-convention-center/">
           <img src="https://i.ytimg.com/vi/Zt-sXHWGoxo/maxresdefault.jpg" alt="72-hour wedding takeover at The Bruce Convention Center" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
@@ -133,8 +130,6 @@
           <img src="https://i.ytimg.com/vi/ILaFi0CRVws/maxresdefault.jpg" alt="A Night with Athena: wedding reception at the Nashville Parthenon" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>A Night with Athena: wedding reception at the Nashville Parthenon</h2><p>Wedding · Nashville, TN</p></div>
         </a>
-      </div>      <h2 class="blog-year">On the channel in 2025</h2>
-      <div class="blog-grid">
         <a class="blog-card" data-cat="weddings" href="/blog/riya-and-harsh-first-indian-wedding-at-huntsville-botanical-gardens/">
           <img src="https://i.ytimg.com/vi/i4R50nIAcXM/maxresdefault.jpg" alt="Riya &amp; Harsh: first Indian wedding at Huntsville Botanical Gardens" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>Riya &amp; Harsh: first Indian wedding at Huntsville Botanical Gardens</h2><p>Wedding · Huntsville, AL</p></div>
@@ -227,8 +222,6 @@
           <img src="https://i.ytimg.com/vi/R2691lOZhYo/maxresdefault.jpg" alt="Gurnaaz’s first birthday, Punjabi style" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>Gurnaaz’s first birthday, Punjabi style</h2><p>Birthday</p></div>
         </a>
-      </div>      <h2 class="blog-year">On the channel in 2024</h2>
-      <div class="blog-grid">
         <a class="blog-card" data-cat="parties" href="/blog/rotaractbhm-christmas-at-paper-doll-bar-birmingham/">
           <img src="https://i.ytimg.com/vi/q_-91qW9WAw/maxresdefault.jpg" alt="RotaractBHM Christmas at Paper Doll Bar, Birmingham" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>RotaractBHM Christmas at Paper Doll Bar, Birmingham</h2><p>Event · Birmingham, AL</p></div>
@@ -377,8 +370,6 @@
           <img src="https://i.ytimg.com/vi/C9nUvNmS1qo/maxresdefault.jpg" alt="Kerala Association of Nashville New Year’s celebration" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>Kerala Association of Nashville New Year’s celebration</h2><p>Event · Nashville, TN</p></div>
         </a>
-      </div>      <h2 class="blog-year">On the channel in 2023</h2>
-      <div class="blog-grid">
         <a class="blog-card" data-cat="festivals" href="/blog/birmingham-mela-2023/">
           <img src="https://i.ytimg.com/vi/wH2EQ4-wnqI/maxresdefault.jpg" alt="Birmingham Mela 2023" width="640" height="360" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <div class="card-body"><h2>Birmingham Mela 2023</h2><p>Festival · Birmingham, AL</p></div>
@@ -516,7 +507,6 @@
   var bar=document.querySelector('.blog-toolbar');
   if(!bar) return;
   var cards=[].slice.call(document.querySelectorAll('.blog-card'));
-  var years=[].slice.call(document.querySelectorAll('.blog-year'));
   bar.addEventListener('click', function(e){
     var b=e.target.closest('button'); if(!b) return;
     var cat=b.getAttribute('data-cat');
@@ -524,11 +514,6 @@
     cards.forEach(function(c){
       var on = cat==='all' || c.getAttribute('data-cat')===cat;
       c.hidden=!on;
-    });
-    years.forEach(function(y){
-      var grid=y.nextElementSibling;
-      var vis=grid && [].slice.call(grid.querySelectorAll('.blog-card')).some(function(c){ return !c.hidden; });
-      y.hidden=!vis; if(grid) grid.hidden=!vis;
     });
   });
 })();
