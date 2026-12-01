@@ -466,6 +466,7 @@ h2 + .section-lead, h2 + .accent { margin-top: 0.4rem; }
 @media (min-width: 800px) {
   .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
   .footer-inner .legal { grid-column: 1 / -1; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .footer-inner .founder-link { grid-column: 1 / -1; }
 }
 .footer-inner .brand-name { color: #fff; margin: 0 0 0.3rem; }
 .socials { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem 1.25rem; }
@@ -1365,3 +1366,6 @@ a.yt-card { text-decoration: none; }
   .event-picks a { grid-template-columns: 6rem 1fr; }
   .event-picks img { width: 6rem; }
 }
+.founder-link { margin: 0; color: var(--muted); font-size: var(--label); }
+.founder-link a { color: inherit; }
+.founder-link a:hover { color: #fff; }
