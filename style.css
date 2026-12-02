@@ -1627,3 +1627,5 @@ figure.clip-card { margin: 0; }
 .steps + .prose.after-steps { margin-top: 1.75rem; max-width: 42rem; }
 .page-section .steps + .prose + .also-cover,
 .page-section .steps + .also-cover { margin-top: 2.5rem; }
+
+.page-section .wrap > .also-cover:first-child { margin-top: 0; }
