@@ -1691,30 +1691,11 @@ figure.clip-card { margin: 0; }
   }
   #services .svc-acc-panel { margin-top: 0.85rem; }
 }
-@media (max-width: 699px) {
-  #services .svc-clip-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    overflow: hidden;
-    margin: 0;
-    transition: grid-template-rows 0.28s ease, margin 0.28s ease;
-  }
-  #services .svc-clip-wrap > .svc-clip {
-    min-height: 0;
-    width: 100%;
-    margin: 0;
-  }
-  #services .svc-card:has(.svc-acc[open]) .svc-clip-wrap {
-    grid-template-rows: 1fr;
-    margin: -1.6rem -1.4rem 1.25rem;
-  }
-}
-@media (min-width: 700px) {
-  #services .svc-clip-wrap { display: contents; }
-}
+/* Video stays visible on mobile too (Krish t35u): 16:9, same crop as desktop,
+   above the title. The item list remains inside the collapsed dropdown. */
+#services .svc-clip-wrap { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   #services .svc-chevron,
-  #services .svc-clip-wrap,
   #services .svc-acc::details-content { transition: none; }
 }
 
