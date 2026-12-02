@@ -1629,3 +1629,7 @@ figure.clip-card { margin: 0; }
 .page-section .steps + .also-cover { margin-top: 2.5rem; }
 
 .page-section .wrap > .also-cover:first-child { margin-top: 0; }
+
+/* Service explainer covers: 16:9 so the hero image isn’t cropped short on desktop */
+.page-hero.page-hero-cover { min-height: clamp(22rem, 56.25vw, 45rem); }
+.yt-preview { z-index: 1; }

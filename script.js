@@ -281,6 +281,7 @@
 // YouTube: load the player only when a card is clicked
 function bindYt(card) {
   if (card.tagName === 'A') return; // Videos section cards are plain links to youtube.com
+  if (!card.dataset.yt) return; // local preview clips (figure.clip-card) are not YouTube facades
   card.addEventListener('click', function () {
     if (card.querySelector('iframe')) return;
     var f = document.createElement('iframe');
