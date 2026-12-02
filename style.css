@@ -1418,9 +1418,9 @@ button.yt-card { font: inherit; }
 /* About us (homepage mockup, not pushed) */
 #about { scroll-margin-top: calc(var(--header) + 0.5rem); }
 .about {
-  background:
-    radial-gradient(45% 45% at 88% 30%, rgba(225, 29, 46, 0.12), transparent 75%),
-    var(--dots-fade), var(--dots-dark), var(--bg);
+  /* Distinct from Effects and Reviews: dotted band with a red rule at the section break. */
+  background: var(--dots-fade), var(--dots-dark), var(--bg);
+  border-top: 2px solid var(--red);
 }
 .about-grid { display: grid; gap: 1.75rem; }
 @media (min-width: 800px) {
