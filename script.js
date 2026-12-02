@@ -627,3 +627,37 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
     document.addEventListener(ev, playAbout, { once: true, passive: true });
   });
 })();
+
+
+// IG recap covers and clips: set a blurred --cover backdrop and, on post heroes,
+// let portrait media use a taller frame at its natural aspect ratio.
+(function () {
+  function apply(el, img) {
+    var src = img.getAttribute("src") || "";
+    if (src.indexOf("/media/ig/") === -1) return;
+    el.style.setProperty("--cover", 'url("' + src + '")');
+    el.classList.add("ig-uncrop");
+    if (!el.querySelector(":scope > .ig-uncrop-bg")) {
+      var bg = document.createElement("span");
+      bg.className = "ig-uncrop-bg";
+      bg.setAttribute("aria-hidden", "true");
+      el.insertBefore(bg, el.firstChild);
+    }
+    if (!el.classList.contains("post-ig-hero")) return;
+    function setAr() {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      if (img.naturalHeight >= img.naturalWidth * 1.05) {
+        el.style.setProperty("--media-ar", img.naturalWidth + " / " + img.naturalHeight);
+        el.classList.add("ig-portrait");
+      }
+    }
+    if (img.complete) setAr();
+    else img.addEventListener("load", setAr);
+  }
+  document.querySelectorAll(".blog-card > img[src*='/media/ig/']").forEach(function (img) {
+    apply(img.parentElement, img);
+  });
+  document.querySelectorAll(".post-ig-hero > img").forEach(function (img) {
+    apply(img.parentElement, img);
+  });
+})();

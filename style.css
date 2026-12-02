@@ -1482,8 +1482,54 @@ button.yt-card { font: inherit; }
 
 /* Instagram recap media (covers + preview clips) */
 .post-ig-hero { position: relative; display: block; width: min(100%, 52rem); aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 1.5rem; background: #111; }
-.post-ig-hero > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.post-ig-hero > .yt-preview { inset: 0; width: 100%; height: 100%; }
+.post-ig-hero > img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; position: relative; z-index: 1; background: transparent; }
+.post-ig-hero > .yt-preview { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; z-index: 1; background: transparent; }
 .ig-hero-mark { position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 2; color: #fff; opacity: 0.92; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.65)); pointer-events: none; line-height: 0; }
 .ig-view { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
 .ig-view .ig-glyph { width: 16px; height: 16px; }
+
+/* Full IG frame, uncropped, over a blurred cover backdrop. YouTube/photo cards stay 16:9 cover. */
+.blog-card:has(> img[src*="/media/ig/"]) > img {
+  object-fit: contain;
+  object-position: center;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.blog-card:has(> img[src*="/media/ig/"]) > .yt-preview {
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+  background: transparent;
+}
+/* Don't stack the still under a playing clip (letterboxing would show both). */
+.blog-card:has(> .yt-preview[src]) > img,
+.post-ig-hero:has(> .yt-preview[src]) > img { opacity: 0; }
+.ig-uncrop-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background: #111;
+}
+.post-ig-hero > .ig-uncrop-bg { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.ig-uncrop-bg::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background-image: var(--cover);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.42) saturate(1.08);
+}
+.post-ig-hero.ig-portrait {
+  width: auto;
+  max-width: min(100%, 52rem);
+  height: auto;
+  max-height: 80vh;
+  aspect-ratio: var(--media-ar, 9 / 16);
+}
