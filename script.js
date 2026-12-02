@@ -678,17 +678,9 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
   var timer = null;
   var paused = false;
   var tapPaused = false;
-
-  function words(el) {
-    var p = el.querySelector("p:not(.stars)");
-    return p ? (p.textContent || "").trim().split(/\s+/).filter(Boolean).length : 40;
-  }
-  // 4s minimum so short quotes stay readable (2–3s is tight for 30+ words).
-  // Longer reviews get more time (~60ms/word + 2s), capped at 7s.
-  function dwell(el) {
-    var w = words(el);
-    return Math.min(7000, Math.max(4000, 2000 + w * 60));
-  }
+  // Flat 2s per review (Krish t34u). Pause on hover/focus/tap and
+  // no auto-advance under prefers-reduced-motion are unchanged.
+  var DWELL_MS = 2000;
 
   function go(n, user) {
     i = (n + cards.length) % cards.length;
@@ -718,7 +710,7 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
     clearTimeout(timer);
     timer = null;
     if (reduce || paused) return;
-    timer = setTimeout(function () { go(i + 1, false); }, dwell(cards[i]));
+    timer = setTimeout(function () { go(i + 1, false); }, DWELL_MS);
   }
   function stop() {
     clearTimeout(timer);
