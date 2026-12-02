@@ -1610,5 +1610,16 @@ button.yt-card .yt-kicker::after { content: none; }
 }
 
 /* "Pairs well with" items that have no page of their own: same type as the link chips, boxed instead of underlined */
-.also-cover-plain li span { display: inline-block; color: #fff; font-size: var(--label); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); padding: 0.35rem 0.7rem; }
+.also-cover-plain li span,
+.also-cover-plain li a { display: inline-block; color: #fff; font-size: var(--label); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); padding: 0.35rem 0.7rem; }
+.also-cover-plain li a:hover { border-color: var(--red); }
 .page-section .gallery-grid + .also-cover { margin-top: 3.5rem; }
+
+/* Looping on-site clips in the "See it live" grid: same card as the YouTube facades, nothing to click */
+figure.clip-card { margin: 0; }
+.clip-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.85) contrast(1.05); }
+.clip-card .yt-kicker::after { content: none; }
+.clip-card .yt-title { z-index: 2; }
+.clip-card video.clip-focus-mid { object-position: 50% 55%; }
+.page-hero h1.page-h1-wide.page-h1-wider { max-width: 40ch; text-wrap: balance; }
+@media (min-width: 800px) { .page-hero h1.page-h1-wide.page-h1-wider { font-size: 5.5rem; } }
