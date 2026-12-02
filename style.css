@@ -1623,3 +1623,7 @@ figure.clip-card { margin: 0; }
 .clip-card video.clip-focus-mid { object-position: 50% 55%; }
 .page-hero h1.page-h1-wide.page-h1-wider { max-width: 40ch; text-wrap: balance; }
 @media (min-width: 800px) { .page-hero h1.page-h1-wide.page-h1-wider { font-size: 5.5rem; } }
+
+.steps + .prose.after-steps { margin-top: 1.75rem; max-width: 42rem; }
+.page-section .steps + .prose + .also-cover,
+.page-section .steps + .also-cover { margin-top: 2.5rem; }
