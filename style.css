@@ -1533,3 +1533,34 @@ button.yt-card { font: inherit; }
   max-height: 80vh;
   aspect-ratio: var(--media-ar, 9 / 16);
 }
+
+/* — Inner SEO pages: same brand components, tighter rhythm (Dec 2026) — */
+.svc-grid.svc-grid-3 { margin-top: 1.5rem; }
+@media (min-width: 1100px) {
+  .svc-grid.svc-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 640px) {
+  .city-grid.city-grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .city-grid.city-grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+.page-section h2 a,
+.page-hero h1 a { text-decoration: none; }
+.page-section h2 a:hover { color: var(--red); }
+.svc-card h3 a { text-decoration: none; }
+.svc-card h3 a:hover { color: var(--red); }
+.page-hero h1.page-h1-wide { max-width: 22ch; }
+.also-cover + .also-cover { margin-top: 1.25rem; }
+.also-cover .city-st { margin: 0.85rem 0 0.45rem; }
+.prose a.text-link { font-weight: 600; }
+.event-picks img { background: #111; }
+/* Guide / recap section headings: match “From Instagram”, not a landing-page H2 */
+.post-body h2,
+.post .prose h2 { font-size: var(--display-sm); margin: 1.75rem 0 0.7rem; line-height: 1; }
+.post-more { margin-top: 2.5rem; max-width: 42rem; }
+/* Homepage service deep-links: same chip language as “Also covering” */
+.svc-deeper { margin: 2rem 0 0; }
+.svc-deeper .city-st { margin-bottom: 0.5rem; }
+
+.page-section .city-grid + h2 { margin-top: 2.5rem; }
