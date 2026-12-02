@@ -606,7 +606,7 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
   video.loop = true;
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
-  video.setAttribute("src", mobile ? "media/videos/about-dsg-640.mp4" : "media/videos/about-dsg.mp4");
+  video.setAttribute("src", mobile ? "/media/videos/about-dsg-640.mp4" : "/media/videos/about-dsg.mp4");
   video.preload = "metadata";
   var playAbout = function () {
     if (!video.paused) return;
@@ -661,4 +661,147 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
   document.querySelectorAll(".post-ig-hero > img").forEach(function (img) {
     apply(img.parentElement, img);
   });
+})();
+
+// Homepage reviews: one visible card at a time, auto-advance (Krish t30u)
+(function () {
+  var root = document.querySelector("#reviews .review-rotator");
+  if (!root) return;
+  var cards = root.querySelectorAll(".review-card");
+  var dotsWrap = root.querySelector(".review-dots");
+  var prevBtn = root.querySelector(".review-prev");
+  var nextBtn = root.querySelector(".review-next");
+  if (!cards.length) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var i = 0;
+  var timer = null;
+  var paused = false;
+  var tapPaused = false;
+
+  function words(el) {
+    var p = el.querySelector("p:not(.stars)");
+    return p ? (p.textContent || "").trim().split(/\s+/).filter(Boolean).length : 40;
+  }
+  // 4s minimum so short quotes stay readable (2–3s is tight for 30+ words).
+  // Longer reviews get more time (~60ms/word + 2s), capped at 7s.
+  function dwell(el) {
+    var w = words(el);
+    return Math.min(7000, Math.max(4000, 2000 + w * 60));
+  }
+
+  function go(n, user) {
+    i = (n + cards.length) % cards.length;
+    cards.forEach(function (c, idx) {
+      var on = idx === i;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    if (dotsWrap) {
+      Array.prototype.forEach.call(dotsWrap.children, function (d, idx) {
+        var on = idx === i;
+        d.classList.toggle("is-on", on);
+        d.setAttribute("aria-selected", on ? "true" : "false");
+        d.tabIndex = on ? 0 : -1;
+      });
+    }
+    if (user) {
+      paused = false;
+      tapPaused = false;
+      restart();
+    } else {
+      schedule();
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = null;
+    if (reduce || paused) return;
+    timer = setTimeout(function () { go(i + 1, false); }, dwell(cards[i]));
+  }
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+  }
+  function restart() {
+    stop();
+    schedule();
+  }
+
+  cards.forEach(function (c, idx) {
+    if (!c.id) c.id = "review-" + (idx + 1);
+    c.setAttribute("role", "group");
+    c.setAttribute("aria-roledescription", "slide");
+    c.setAttribute("aria-label", (idx + 1) + " of " + cards.length);
+  });
+
+  if (dotsWrap) {
+    cards.forEach(function (c, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "review-dot";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", "Review " + (idx + 1) + " of " + cards.length);
+      b.setAttribute("aria-controls", c.id);
+      b.addEventListener("click", function () { go(idx, true); });
+      dotsWrap.appendChild(b);
+    });
+  }
+  if (prevBtn) prevBtn.addEventListener("click", function () { go(i - 1, true); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { go(i + 1, true); });
+
+  root.addEventListener("mouseenter", function () { paused = true; stop(); });
+  root.addEventListener("mouseleave", function () {
+    if (tapPaused || root.contains(document.activeElement)) { paused = true; return; }
+    paused = false;
+    schedule();
+  });
+  root.addEventListener("focusin", function () { paused = true; stop(); });
+  root.addEventListener("focusout", function (e) {
+    if (root.contains(e.relatedTarget)) return;
+    paused = tapPaused;
+    if (!paused) schedule();
+  });
+
+  root.addEventListener("click", function (e) {
+    if (e.target.closest(".review-rotator-nav, .review-arrow, .review-dot")) return;
+    if (!e.target.closest(".review-card")) return;
+    tapPaused = !tapPaused;
+    paused = tapPaused;
+    if (paused) stop();
+    else schedule();
+  });
+
+  var x0 = null, y0 = null;
+  root.addEventListener("touchstart", function (e) {
+    if (!e.changedTouches[0]) return;
+    x0 = e.changedTouches[0].clientX;
+    y0 = e.changedTouches[0].clientY;
+    paused = true;
+    stop();
+  }, { passive: true });
+  root.addEventListener("touchend", function (e) {
+    if (x0 == null || !e.changedTouches[0]) {
+      paused = tapPaused;
+      if (!paused) schedule();
+      return;
+    }
+    var dx = e.changedTouches[0].clientX - x0;
+    var dy = e.changedTouches[0].clientY - y0;
+    x0 = y0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      go(i + (dx < 0 ? 1 : -1), true);
+    } else {
+      paused = tapPaused;
+      if (!paused) schedule();
+    }
+  }, { passive: true });
+
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1, true); }
+  });
+
+  go(0, false);
 })();
