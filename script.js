@@ -424,7 +424,7 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
 (function () {
   if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("spot-on");
-  var secs = document.querySelectorAll(".services, .book, .hero-strip, .lighting-section, .team");
+  var secs = document.querySelectorAll(".services, .book, .hero-strip, .lighting-section, .team, .about");
   var raf = 0, last = null, active = null;
   function paint() {
     raf = 0;
@@ -591,4 +591,39 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
   grid.addEventListener('yt:filter', build);
   window.addEventListener('resize', sync);
   build();
+})();
+
+// About section loop: muted autoplay when in view; poster only if reduced motion.
+(function () {
+  var fig = document.querySelector(".about-photo");
+  var video = fig && fig.querySelector(".about-video");
+  if (!fig || !video) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var mobile = window.matchMedia("(max-width: 799px)").matches;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  video.setAttribute("src", mobile ? "media/videos/about-dsg-640.mp4" : "media/videos/about-dsg.mp4");
+  video.preload = "metadata";
+  var playAbout = function () {
+    if (!video.paused) return;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  };
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) playAbout();
+        else video.pause();
+      });
+    }, { threshold: 0.25 });
+    io.observe(fig);
+  } else {
+    playAbout();
+  }
+  ["touchend", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, playAbout, { once: true, passive: true });
+  });
 })();

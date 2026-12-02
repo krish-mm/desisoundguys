@@ -293,11 +293,11 @@ h3 { font-size: var(--display-sm); }
 /* One rhythm for every section: same padding, backgrounds alternate dark / red in page order:
    hero (dark), vibe (red), services (black), call (red), effects (black), gallery (red),
    reviews (black), for DJs (red), book (black), footer (red) */
-.intro, .services, .lighting-section, .gallery, .reviews, .for-djs, .book, .team, .faq {
+.intro, .services, .lighting-section, .gallery, .about, .reviews, .for-djs, .book, .team, .faq {
   padding: 6rem 0;
 }
 @media (max-width: 799px) {
-  .intro, .services, .lighting-section, .gallery, .reviews, .for-djs, .book, .team, .faq { padding: 4.5rem 0; }
+  .intro, .services, .lighting-section, .gallery, .about, .reviews, .for-djs, .book, .team, .faq { padding: 4.5rem 0; }
 }
 .services, .reviews, .book { background: var(--bg); }
 
@@ -1108,15 +1108,15 @@ code {
 .services, .book { border-top: var(--slant) solid transparent; background-origin: border-box; }
 
 /* ===== Alive 5: soft red spotlight that follows the cursor on dark sections (fine pointer only; JS sets --mx/--my) ===== */
-.spot-on .services, .spot-on .book, .spot-on .hero-strip, .spot-on .lighting-section, .spot-on .team { position: relative; }
-.spot-on .services::before, .spot-on .book::before, .spot-on .hero-strip::before, .spot-on .lighting-section::before, .spot-on .team::before {
+.spot-on .services, .spot-on .book, .spot-on .hero-strip, .spot-on .lighting-section, .spot-on .team, .spot-on .about { position: relative; }
+.spot-on .services::before, .spot-on .book::before, .spot-on .hero-strip::before, .spot-on .lighting-section::before, .spot-on .team::before, .spot-on .about::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(225, 29, 46, 0.13), transparent 65%);
   opacity: var(--spot, 0); transition: opacity 0.4s var(--ease);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 140px, #000 calc(100% - 140px), transparent);
   mask-image: linear-gradient(180deg, transparent, #000 140px, #000 calc(100% - 140px), transparent);
 }
-.spot-on .services > *, .spot-on .book > *, .spot-on .hero-strip > *, .spot-on .lighting-section > *, .spot-on .team > * { position: relative; z-index: 1; }
+.spot-on .services > *, .spot-on .book > *, .spot-on .hero-strip > *, .spot-on .lighting-section > *, .spot-on .team > *, .spot-on .about > * { position: relative; z-index: 1; }
 
 /* ===== Alive 6: header tightens and goes glassy once you scroll ===== */
 .site-header { transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease); }
@@ -1140,7 +1140,7 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .site-header, .header-inner { transition: none; }
   .site-nav .btn-primary, .hero-strip .btn-primary { animation: none; }
-  .spot-on .services::before, .spot-on .book::before, .spot-on .hero-strip::before, .spot-on .lighting-section::before, .spot-on .team::before { display: none; }
+  .spot-on .services::before, .spot-on .book::before, .spot-on .hero-strip::before, .spot-on .lighting-section::before, .spot-on .team::before, .spot-on .about::before { display: none; }
 }
 
 /* ===== YT PROPOSAL A: featured + reel layout ===== */
@@ -1414,3 +1414,68 @@ button.yt-card { font: inherit; }
 .post-ig-card:hover .ig-card-cta { text-decoration: underline; text-underline-offset: 0.25em; }
 .blog-card--ig:hover .card-ig-cta { text-decoration: underline; text-underline-offset: 0.25em; }
 .vendor-team { color: #fff; }
+
+/* About us (homepage mockup, not pushed) */
+#about { scroll-margin-top: calc(var(--header) + 0.5rem); }
+.about {
+  background:
+    radial-gradient(45% 45% at 88% 30%, rgba(225, 29, 46, 0.12), transparent 75%),
+    var(--dots-fade), var(--dots-dark), var(--bg);
+}
+.about-grid { display: grid; gap: 1.75rem; }
+@media (min-width: 800px) {
+  .about-grid { grid-template-columns: 0.85fr 1.15fr; align-items: center; gap: 3rem; }
+}
+.about-copy p { max-width: 40rem; }
+.about-langs { margin-bottom: 0; }
+.about-flex {
+  margin: 0.15rem 0 0;
+  max-width: none;
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: var(--track-display);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.about-flex strong { font-weight: 400; }
+.about-chips {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.about-chips li {
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.9rem;
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.about-photo {
+  margin: 0;
+  position: relative;
+  background: #0a0a0a;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.about-photo img,
+.about-photo video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.about-video { z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .about-photo .about-video { display: none; }
+}
