@@ -1699,9 +1699,7 @@ figure.clip-card { margin: 0; }
   #services .svc-acc::details-content { transition: none; }
 }
 
-/* Homepage About teaser + /about/ heading (Krish t29u) */
-.about-teaser p { max-width: 40rem; }
-.about-teaser-actions { margin: 1.15rem 0 0; }
+/* /about/ heading (Krish t29u) */
 .about-copy h1 { font-size: var(--display-md); line-height: 1.05; margin: 0 0 0.85rem; }
 .about-page-cta { margin: 1.5rem 0 0; }
 
