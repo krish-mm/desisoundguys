@@ -1633,3 +1633,186 @@ figure.clip-card { margin: 0; }
 /* Service explainer covers: 16:9 so the hero image isn’t cropped short on desktop */
 .page-hero.page-hero-cover { min-height: clamp(22rem, 56.25vw, 45rem); }
 .yt-preview { z-index: 1; }
+
+/* Homepage service cards: item lists collapse behind a chevron (Krish t28u) */
+#services .svc-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "num chev"
+    "copy copy";
+  align-items: start;
+  column-gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  margin: 0;
+}
+#services .svc-summary::-webkit-details-marker,
+#services .svc-summary::marker { display: none; content: none; }
+#services .svc-summary .svc-num { grid-area: num; margin: 0 0 0.6rem; padding-top: 0; line-height: inherit; }
+#services .svc-chevron {
+  grid-area: chev;
+  width: 0.58rem;
+  height: 0.58rem;
+  margin-top: 0.2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.22s ease;
+  color: var(--muted);
+}
+#services .svc-acc[open] .svc-chevron {
+  transform: rotate(225deg);
+  margin-top: 0.35rem;
+}
+#services .svc-summary-copy { grid-area: copy; min-width: 0; }
+#services .svc-summary-copy h3 { margin: 0 0 0.6rem; }
+#services .svc-summary .svc-tag { margin: 0; }
+#services .svc-summary:hover .svc-chevron,
+#services .svc-summary:focus-visible .svc-chevron { color: var(--red); }
+#services .svc-summary:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+#services .svc-acc-panel { margin-top: 0.85rem; }
+@supports (interpolate-size: allow-keywords) {
+  #services .svc-acc { interpolate-size: allow-keywords; }
+}
+@supports selector(::details-content) {
+  #services .svc-acc::details-content {
+    display: block;
+    overflow: hidden;
+    height: 0;
+    transition: height 0.28s ease, content-visibility 0.28s allow-discrete;
+  }
+  #services .svc-acc[open]::details-content { height: auto; }
+  @starting-style {
+    #services .svc-acc[open]::details-content { height: 0; }
+  }
+  #services .svc-acc-panel { margin-top: 0.85rem; }
+}
+@media (max-width: 699px) {
+  #services .svc-clip-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    margin: 0;
+    transition: grid-template-rows 0.28s ease, margin 0.28s ease;
+  }
+  #services .svc-clip-wrap > .svc-clip {
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+  }
+  #services .svc-card:has(.svc-acc[open]) .svc-clip-wrap {
+    grid-template-rows: 1fr;
+    margin: -1.6rem -1.4rem 1.25rem;
+  }
+}
+@media (min-width: 700px) {
+  #services .svc-clip-wrap { display: contents; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .svc-chevron,
+  #services .svc-clip-wrap,
+  #services .svc-acc::details-content { transition: none; }
+}
+
+/* Homepage About teaser + /about/ heading (Krish t29u) */
+.about-teaser p { max-width: 40rem; }
+.about-teaser-actions { margin: 1.15rem 0 0; }
+.about-copy h1 { font-size: var(--display-md); line-height: 1.05; margin: 0 0 0.85rem; }
+.about-page-cta { margin: 1.5rem 0 0; }
+
+/* Homepage reviews: one rotating box (Krish t30u) */
+.review-rotator-nav { display: none; }
+html.js #reviews .review-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  position: relative;
+}
+html.js #reviews .review-card {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition-delay: 0s;
+}
+html.js #reviews .review-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+html.js #reviews .reveal .review-card,
+html.js #reviews .reveal.in .review-card {
+  transform: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition-delay: 0s;
+}
+html.js #reviews .review-rotator-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+html.js #reviews .review-arrow {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+html.js #reviews .review-arrow:hover,
+html.js #reviews .review-arrow:active { background: #fff; color: var(--red); }
+html.js #reviews .review-arrow:focus-visible,
+html.js #reviews .review-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+html.js #reviews .review-dots {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  flex: 1;
+}
+html.js #reviews .review-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+html.js #reviews .review-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s ease, background-color 0.3s;
+}
+html.js #reviews .review-dot.is-on::before {
+  width: 22px;
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js #reviews .review-card,
+  html.js #reviews .reveal .review-card,
+  html.js #reviews .reveal.in .review-card,
+  html.js #reviews .review-arrow,
+  html.js #reviews .review-dot::before { transition: none; }
+}
