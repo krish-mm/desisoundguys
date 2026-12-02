@@ -1479,3 +1479,11 @@ button.yt-card { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .about-photo .about-video { display: none; }
 }
+
+/* Instagram recap media (covers + preview clips) */
+.post-ig-hero { position: relative; display: block; width: min(100%, 52rem); aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 1.5rem; background: #111; }
+.post-ig-hero > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-ig-hero > .yt-preview { inset: 0; width: 100%; height: 100%; }
+.ig-hero-mark { position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 2; color: #fff; opacity: 0.92; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.65)); pointer-events: none; line-height: 0; }
+.ig-view { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
+.ig-view .ig-glyph { width: 16px; height: 16px; }

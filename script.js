@@ -462,7 +462,7 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
 // two play at once on small screens so a phone doesn't start all of them.
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = document.querySelectorAll('.yt-grid .yt-card[data-preview], .blog-card[data-preview]');
+  var cards = document.querySelectorAll('.yt-grid .yt-card[data-preview], .blog-card[data-preview], .post-ig-hero[data-preview]');
   if (!cards.length || !('IntersectionObserver' in window)) return;
   var narrow = window.matchMedia('(max-width: 699px)');
   var playing = [];
