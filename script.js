@@ -1,3 +1,26 @@
+// Shared autoplay helper. Muted in-view loops call dsgPlay(video, stillWanted).
+// When the browser refuses (iOS Low Power Mode, data saver) the clip is remembered
+// and retried on the first tap, key press or return to the tab, so no loop stays frozen.
+(function () {
+  var blocked = [];
+  function retry() {
+    var list = blocked; blocked = [];
+    list.forEach(function (b) { if (b.want() && b.v.paused) window.dsgPlay(b.v, b.want); });
+  }
+  window.dsgPlay = function (v, want) {
+    var p;
+    try { p = v.play(); } catch (err) { return; }
+    if (p && p.catch) p.catch(function (err) {
+      if (err && err.name === 'AbortError') return; // interrupted by pause()/src change on purpose
+      if (!blocked.some(function (b) { return b.v === v; })) blocked.push({ v: v, want: want || function () { return true; } });
+    });
+  };
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (blocked.length) retry(); }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && blocked.length) retry(); });
+})();
+
 (function () {
   document.documentElement.classList.add("js");
   const toggle = document.querySelector(".nav-toggle");
@@ -197,8 +220,7 @@
     const sync = () => {
       if (reduceClips.matches || !inView) { clip.pause(); return; }
       if (!clip.getAttribute("src")) clip.src = clip.dataset.src;
-      const p = clip.play();
-      if (p && p.catch) p.catch(function () {});
+      window.dsgPlay(clip, function () { return inView && !reduceClips.matches; });
     };
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }, { rootMargin: "200px" }).observe(clip);
@@ -460,14 +482,17 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
 // Cards without it keep the YouTube thumbnail. Off for reduced motion.
 // Also covers .blog-card on /blog/. Clips are lazy-loaded: src is set only
 // when the card nears the viewport, unloaded when it leaves, and at most
-// two play at once on small screens so a phone doesn't start all of them.
+// three play at once on small screens so a phone doesn't start all of them.
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var cards = document.querySelectorAll('.yt-grid .yt-card[data-preview], .blog-card[data-preview], .post-ig-hero[data-preview]');
   if (!cards.length || !('IntersectionObserver' in window)) return;
   var narrow = window.matchMedia('(max-width: 699px)');
-  var playing = [];
-  function cap() { return narrow.matches ? 2 : 12; }
+  var visible = [];            // cards currently near the viewport (IntersectionObserver)
+  var timer = 0;
+  // Phones: up to 3 at once (a screen fits about 3 stacked cards), desktop: 12.
+  function cap() { return narrow.matches ? 3 : 12; }
+  function hasPlayer(card) { return !!card.querySelector('iframe'); } // YouTube player replaced the preview
   function ensure(card) {
     var v = card.querySelector('.yt-preview');
     if (!v) {
@@ -476,6 +501,7 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
       v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
       v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
       v.setAttribute('aria-hidden', 'true');
       var hook = card.querySelector('.yt-play') || card.querySelector('.card-body');
       if (hook) card.insertBefore(v, hook); else card.appendChild(v);
@@ -483,42 +509,45 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
     if (!v.getAttribute('src')) v.src = card.dataset.preview;
     return v;
   }
-  function play(v) {
-    var i = playing.indexOf(v);
-    if (i !== -1) playing.splice(i, 1);
-    playing.push(v);
-    while (playing.length > cap()) {
-      var evict = null, evictScore = -1, evictIdx = -1;
-      var mid = window.innerHeight / 2;
-      playing.forEach(function (old, idx) {
-        if (old === v) return;
-        var r = old.getBoundingClientRect();
-        var cy = (r.top + r.bottom) / 2;
-        var off = r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth;
-        var score = Math.abs(cy - mid) + (off ? 10000 : 0);
-        if (score > evictScore) { evictScore = score; evict = old; evictIdx = idx; }
-      });
-      if (!evict) break;
-      try { evict.pause(); } catch (err) {}
-      playing.splice(evictIdx, 1);
-    }
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  function distance(card) {
+    var r = card.getBoundingClientRect();
+    var dy = (r.top + r.bottom) / 2 - window.innerHeight / 2;
+    var dx = (r.left + r.right) / 2 - window.innerWidth / 2;
+    return Math.abs(dy) + Math.abs(dx);
   }
-  function stop(v, unload) {
+  function stop(card, unload) {
+    var v = card.querySelector('.yt-preview');
     if (!v) return;
     try { v.pause(); } catch (err) {}
-    var i = playing.indexOf(v);
-    if (i !== -1) playing.splice(i, 1);
     if (unload && v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
   }
+  // Single source of truth: the cards nearest the middle of the screen play (up to cap),
+  // everything else pauses. Runs on every visibility change, so a card that was bumped
+  // by the cap starts again as soon as there is room, instead of staying frozen.
+  function reconcile() {
+    var list = visible.filter(function (c) { return !hasPlayer(c); });
+    list.sort(function (a, b) { return distance(a) - distance(b); });
+    list.forEach(function (card, i) {
+      if (i < cap()) {
+        var v = ensure(card);
+        if (v.paused) window.dsgPlay(v, function () { return visible.indexOf(card) !== -1; });
+      } else {
+        stop(card, false);
+      }
+    });
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(reconcile, 120); }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      var card = e.target, v = card.querySelector('.yt-preview');
-      if (e.isIntersecting) play(ensure(card));
-      else stop(v, true);
+      var card = e.target, i = visible.indexOf(card);
+      if (e.isIntersecting) { if (i === -1) visible.push(card); }
+      else { if (i !== -1) visible.splice(i, 1); stop(card, true); }
     });
+    reconcile();
   }, { threshold: 0.35, rootMargin: '80px 0px' });
   cards.forEach(function (c) { io.observe(c); });
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
 })();
 
 // YT 5: category filters (from the video titles). Chips with no videos hide.
