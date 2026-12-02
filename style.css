@@ -1375,3 +1375,42 @@ a.yt-card { text-decoration: none; }
 button.yt-card { font: inherit; }
 .yt-card iframe { z-index: 3; }
 .yt-card:has(iframe)::after { display: none; }
+
+/* Instagram recaps (Dec 2026) */
+.ig-glyph { flex: none; }
+.post-ig { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); max-width: 52rem; }
+.post-ig h2 { font-size: var(--display-sm); margin: 0 0 1rem; }
+.post-facts { display: grid; gap: 0.6rem 1.5rem; margin: 0 0 1.4rem; }
+@media (min-width: 700px) { .post-facts { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.post-facts div { min-width: 0; }
+.post-facts dt { font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); margin: 0 0 0.15rem; }
+.post-facts dd { margin: 0; overflow-wrap: anywhere; }
+.vendor-h { font-family: var(--sans); font-size: var(--label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+.vendor-list { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.45rem 1.5rem; }
+@media (min-width: 700px) { .vendor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vendor-list li { display: flex; flex-wrap: wrap; gap: 0.1rem 0.5rem; align-items: baseline; min-width: 0; }
+.vendor-role { color: var(--muted); font-size: 0.95rem; }
+.vendor-role::after { content: ":"; }
+.vendor-list a { color: #fff; text-decoration: none; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.vendor-list a:hover { color: var(--red); border-color: var(--red); }
+.ig-actions { margin: 0 0 0.9rem; }
+.ig-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+.ig-more { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.95rem; }
+.post-ig-card, .card-ig {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  aspect-ratio: 16 / 9; overflow: hidden; color: #fff; text-decoration: none;
+  background: var(--dots-dark), linear-gradient(135deg, var(--red) 0%, var(--red-deep) 45%, #120406 100%);
+}
+.post-ig-card { width: min(100%, 52rem); padding: clamp(1rem, 3vw, 2rem); margin: 0 0 1.5rem; }
+.card-ig { padding: 1rem 1.05rem; }
+.post-ig-card[data-cat="festivals"], .blog-card--ig[data-cat="festivals"] .card-ig { background: var(--dots-dark), linear-gradient(135deg, #f59e0b 0%, #e11d2e 55%, #2a0509 100%); }
+.post-ig-card[data-cat="parties"], .blog-card--ig[data-cat="parties"] .card-ig { background: var(--dots-dark), linear-gradient(135deg, #7c3aed 0%, #a8101d 60%, #0f0a14 100%); }
+.post-ig-card[data-cat="corporate"], .post-ig-card[data-cat="production"], .blog-card--ig[data-cat="corporate"] .card-ig, .blog-card--ig[data-cat="production"] .card-ig { background: var(--dots-dark), linear-gradient(135deg, #2b2b2b 0%, #7e0b15 60%, #0a0a0a 100%); }
+.ig-card-mark, .card-ig-mark { font-family: var(--display); letter-spacing: var(--track-display); line-height: 1; opacity: 0.9; }
+.ig-card-mark { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.card-ig-mark { font-size: 2.2rem; }
+.ig-card-title { font-family: var(--display); font-size: clamp(1.6rem, 4.5vw, 3rem); line-height: 1.02; letter-spacing: var(--track-display); max-width: 30ch; overflow-wrap: anywhere; }
+.ig-card-cta, .card-ig-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; }
+.post-ig-card:hover .ig-card-cta { text-decoration: underline; text-underline-offset: 0.25em; }
+.blog-card--ig:hover .card-ig-cta { text-decoration: underline; text-underline-offset: 0.25em; }
+.vendor-team { color: #fff; }
