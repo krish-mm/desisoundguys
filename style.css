@@ -1608,3 +1608,7 @@ button.yt-card .yt-kicker::after { content: none; }
   }
   .page-section .yt-card { flex: none; width: 100%; }
 }
+
+/* "Pairs well with" items that have no page of their own: same type as the link chips, boxed instead of underlined */
+.also-cover-plain li span { display: inline-block; color: #fff; font-size: var(--label); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); padding: 0.35rem 0.7rem; }
+.page-section .gallery-grid + .also-cover { margin-top: 3.5rem; }
