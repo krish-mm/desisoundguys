@@ -457,24 +457,66 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
 // YT 4: silent in-view preview loops. A card plays its clip only if it has
 // data-preview="media/videos/<clip>.mp4" (his own footage from that event).
 // Cards without it keep the YouTube thumbnail. Off for reduced motion.
+// Also covers .blog-card on /blog/. Clips are lazy-loaded: src is set only
+// when the card nears the viewport, unloaded when it leaves, and at most
+// two play at once on small screens so a phone doesn't start all of them.
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = document.querySelectorAll('.yt-grid .yt-card[data-preview]');
+  var cards = document.querySelectorAll('.yt-grid .yt-card[data-preview], .blog-card[data-preview]');
   if (!cards.length || !('IntersectionObserver' in window)) return;
+  var narrow = window.matchMedia('(max-width: 699px)');
+  var playing = [];
+  function cap() { return narrow.matches ? 2 : 12; }
+  function ensure(card) {
+    var v = card.querySelector('.yt-preview');
+    if (!v) {
+      v = document.createElement('video');
+      v.className = 'yt-preview';
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('aria-hidden', 'true');
+      var hook = card.querySelector('.yt-play') || card.querySelector('.card-body');
+      if (hook) card.insertBefore(v, hook); else card.appendChild(v);
+    }
+    if (!v.getAttribute('src')) v.src = card.dataset.preview;
+    return v;
+  }
+  function play(v) {
+    var i = playing.indexOf(v);
+    if (i !== -1) playing.splice(i, 1);
+    playing.push(v);
+    while (playing.length > cap()) {
+      var evict = null, evictScore = -1, evictIdx = -1;
+      var mid = window.innerHeight / 2;
+      playing.forEach(function (old, idx) {
+        if (old === v) return;
+        var r = old.getBoundingClientRect();
+        var cy = (r.top + r.bottom) / 2;
+        var off = r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth;
+        var score = Math.abs(cy - mid) + (off ? 10000 : 0);
+        if (score > evictScore) { evictScore = score; evict = old; evictIdx = idx; }
+      });
+      if (!evict) break;
+      try { evict.pause(); } catch (err) {}
+      playing.splice(evictIdx, 1);
+    }
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function stop(v, unload) {
+    if (!v) return;
+    try { v.pause(); } catch (err) {}
+    var i = playing.indexOf(v);
+    if (i !== -1) playing.splice(i, 1);
+    if (unload && v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
+  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var card = e.target, v = card.querySelector('.yt-preview');
-      if (e.isIntersecting) {
-        if (!v) {
-          v = document.createElement('video');
-          v.className = 'yt-preview'; v.muted = true; v.loop = true; v.playsInline = true;
-          v.setAttribute('aria-hidden', 'true'); v.src = card.dataset.preview;
-          card.insertBefore(v, card.querySelector('.yt-play'));
-        }
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-      } else if (v) { v.pause(); }
+      if (e.isIntersecting) play(ensure(card));
+      else stop(v, true);
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.35, rootMargin: '80px 0px' });
   cards.forEach(function (c) { io.observe(c); });
 })();
 

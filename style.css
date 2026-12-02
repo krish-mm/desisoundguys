@@ -1334,7 +1334,8 @@ a.yt-card { text-decoration: none; }
 .blog-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
-.blog-card { display: block; text-decoration: none; background: var(--card); overflow: hidden; }
+.blog-card { position: relative; display: block; text-decoration: none; background: var(--card); overflow: hidden; }
+.blog-card > .yt-preview { inset: auto; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .blog-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; display: block; }
 .blog-card .card-body { padding: 1rem 1.05rem 1.15rem; }
 .blog-card h2 { font-size: 1.65rem; margin: 0 0 0.35rem; }
