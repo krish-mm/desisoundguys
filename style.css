@@ -1564,3 +1564,47 @@ button.yt-card { font: inherit; }
 .svc-deeper .city-st { margin-bottom: 0.5rem; }
 
 .page-section .city-grid + h2 { margin-top: 2.5rem; }
+
+/* Generic service explainers (baraat first): 2-up videos, 2-up photo slots, 3-up steps */
+.page-section .yt-grid { margin-top: 1.5rem; }
+@media (min-width: 700px) {
+  .page-section .yt-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .page-section .yt-grid { grid-template-columns: repeat(2, 1fr); }
+}
+button.yt-card .yt-kicker::after { content: none; }
+.steps.steps-3 { margin-top: 1.75rem; }
+@media (min-width: 700px) {
+  .steps.steps-3 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1100px) {
+  .steps.steps-3 { grid-template-columns: repeat(3, 1fr); }
+}
+.page-section .gallery-grid {
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 160px;
+}
+@media (min-width: 700px) {
+  .page-section .gallery-grid { grid-auto-rows: 240px; }
+}
+.page-section .shot figcaption {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+@media (max-width: 699px) {
+  .page-section .yt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding: 0;
+    gap: 1rem;
+  }
+  .page-section .yt-card { flex: none; width: 100%; }
+}
