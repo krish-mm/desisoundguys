@@ -1895,7 +1895,7 @@ html.js #reviews .review-dot.is-on::before {
 .about-team h2 { margin: 0 0 1.75rem; }
 .about-team-grid { display: grid; gap: 1.5rem; }
 @media (min-width: 900px) {
-  .about-team-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 1.25rem 1.5rem; }
+  .about-team-grid { grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 1.25rem 1.5rem; }
 }
 .about-team-card {
   background: var(--card);
@@ -1940,6 +1940,7 @@ html.js #reviews .review-dot.is-on::before {
 .about-team-grid.reveal .about-team-card:nth-child(1) { --i: 0; }
 .about-team-grid.reveal .about-team-card:nth-child(2) { --i: 1; }
 .about-team-grid.reveal .about-team-card:nth-child(3) { --i: 2; }
+.about-team-grid.reveal .about-team-card:nth-child(4) { --i: 3; }
 .about-team-grid.reveal.in .about-team-card {
   opacity: 1;
   transform: none;
