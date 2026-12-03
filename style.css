@@ -1834,3 +1834,59 @@ html.js #reviews .review-dot.is-on::before {
   }
   .page-hero-contain .page-hero-bg { object-fit: contain; object-position: 50% 0; }
 }
+
+/* /service-areas/: two equal state columns, compact travel cards, page CTA */
+.areas-intro { padding-bottom: 2.5rem; }
+.areas-intro .prose { max-width: 46rem; }
+.areas-states { padding-top: 1.5rem; }
+.areas-split { display: grid; gap: 2.75rem; }
+.areas-state h2 { margin: 0 0 0.35rem; }
+.areas-state .section-lead { margin: 0; }
+.areas-state .city-grid { margin-top: 1.25rem; }
+@media (min-width: 960px) {
+  .areas-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.75rem;
+    align-items: start;
+  }
+  .areas-state + .areas-state {
+    border-left: 1px solid var(--line);
+    padding-left: 2.75rem;
+  }
+  .areas-split .city-grid,
+  .areas-split .city-grid.city-grid-2 { grid-template-columns: 1fr; }
+}
+.areas-page .city-note {
+  margin-top: 0.75rem;
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.areas-travel { padding-top: 2.5rem; }
+.areas-travel h2 { margin-bottom: 0.35rem; }
+.areas-travel .section-lead { margin: 0; max-width: 42rem; }
+.areas-travel-grid { margin-top: 1.5rem; }
+.areas-travel-grid .city-card { padding: 1rem 1.05rem 1rem; }
+.areas-travel-grid .city-card h3 { font-size: 1.65rem; }
+@media (min-width: 1000px) {
+  .areas-travel-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.cta-band .page-actions { justify-content: center; margin-top: 0; }
+.cta-band .btn-outline { border-color: #fff; color: #fff; }
+.cta-band .btn-outline:hover { background: #fff; color: #0a0a0a; }
+.areas-page #alabama,
+.areas-page #tennessee,
+.areas-page #cities,
+.areas-page #travel {
+  scroll-margin-top: calc(var(--header) + 0.75rem);
+}
+@media (max-width: 699px) {
+  .areas-page .page-hero-fit-m .wrap { padding-top: calc(100vw / var(--hero-ar, 1.7778) + 0.25rem); padding-bottom: 1.45rem; }
+  .areas-page .page-hero-fit-m .crumbs { margin-bottom: 0.4rem; }
+  .areas-page .page-hero-fit-m .page-kicker { margin-bottom: 0.3rem; }
+  .areas-page .page-hero-fit-m .page-lede { max-width: none; margin: 0.4rem 0 0.85rem; font-size: 1.125rem; }
+  .areas-page .page-hero-fit-m .page-actions { margin-bottom: 0; }
+  .areas-intro { padding-top: 3rem; padding-bottom: 1.75rem; }
+  .areas-state + .areas-state { padding-top: 0.75rem; }
+}
