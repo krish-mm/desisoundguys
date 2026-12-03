@@ -1799,8 +1799,9 @@ html.js #reviews .review-dot.is-on::before {
 /* Baraat sound hero: bright daytime photo, so dim it a little under the existing overlay to keep the white text readable */
 .page-hero-photo .page-hero-bg { filter: brightness(0.7); }
 
-/* LED dance floor hero: the photo is a wide group shot, so on phones a full-bleed cover crop kept only ~40% of it.
-   Below 700px show the whole photo across the top (fading into a blurred, darkened copy of itself) and put the text underneath it. */
+/* LED dance floor hero: a wide photo in a portrait phone hero would keep only ~30% of its width with a full-bleed cover crop.
+   Below 700px put the photo in a band across the top (ratio --hero-ar, focal point --hero-pos), fading into a blurred, darkened
+   copy of itself, with the text underneath. */
 @media (max-width: 699px) {
   .page-hero.page-hero-cover.page-hero-fit-m { min-height: 0; }
   .page-hero-fit-m::before {
@@ -1813,9 +1814,10 @@ html.js #reviews .review-dot.is-on::before {
   .page-hero-fit-m .page-hero-bg {
     inset: 0 0 auto 0;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--hero-ar, 1.7778);
+    object-position: var(--hero-pos, 50% 50%);
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   }
-  .page-hero-fit-m .wrap { padding-top: calc(56.25vw + 1rem); }
+  .page-hero-fit-m .wrap { padding-top: calc(100vw / var(--hero-ar, 1.7778) + 1rem); }
 }
