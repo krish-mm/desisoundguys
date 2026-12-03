@@ -1795,3 +1795,6 @@ html.js #reviews .review-dot.is-on::before {
   html.js #reviews .review-arrow,
   html.js #reviews .review-dot::before { transition: none; }
 }
+
+/* Baraat sound hero: bright daytime photo, so dim it a little under the existing overlay to keep the white text readable */
+.page-hero-photo .page-hero-bg { filter: brightness(0.7); }
