@@ -1821,3 +1821,16 @@ html.js #reviews .review-dot.is-on::before {
   }
   .page-hero-fit-m .wrap { padding-top: calc(100vw / var(--hero-ar, 1.7778) + 1rem); }
 }
+
+/* Corporate AV hero: a group photo with heads near the top edge. A cover crop on wide screens (1920x765 hero vs 16:9 photo) shaves ~30% off
+   the height and cuts heads, so from 700px up show the whole photo (top-aligned) over a blurred, darkened copy of itself. */
+@media (min-width: 700px) {
+  .page-hero-contain::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: var(--hero-bg) center / cover no-repeat;
+    filter: blur(22px) brightness(0.45);
+  }
+  .page-hero-contain .page-hero-bg { object-fit: contain; object-position: 50% 0; }
+}
