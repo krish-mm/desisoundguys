@@ -1891,7 +1891,7 @@ html.js #reviews .review-dot.is-on::before {
   .areas-state + .areas-state { padding-top: 0.75rem; }
 }
 
-/* /about/: Meet the team cards. Visual language from homepage #team (photo, claim, bio). */
+/* /about/: Meet the team cards. Visual language from homepage #team (photo, role, bio). */
 .about-team h2 { margin: 0 0 1.75rem; }
 .about-team-grid { display: grid; gap: 1.5rem; }
 @media (min-width: 900px) {
@@ -1928,23 +1928,10 @@ html.js #reviews .review-dot.is-on::before {
   margin: 0 0 0.75rem;
   padding: 0 1.2rem;
 }
-.about-team-card .team-claim {
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-  margin: 0 0 0.75rem;
-  padding: 0 1.2rem;
-}
 .about-team-card .team-bio {
   margin: 0;
   padding: 0 1.2rem;
   color: var(--ink);
-}
-.about-team-avatar {
-  font-family: var(--display);
-  font-size: clamp(5.5rem, 18vw, 7rem);
-  letter-spacing: var(--track-display);
-  color: var(--red);
-  line-height: 1;
-  user-select: none;
 }
 .about-team-grid.reveal .about-team-card {
   opacity: 0;
@@ -1969,8 +1956,5 @@ html.js #reviews .review-dot.is-on::before {
   .about-team-card .team-photo { margin-bottom: 1rem; }
   .about-team-card h3,
   .about-team-role,
-  .about-team-card .team-claim,
   .about-team-card .team-bio { padding-left: 1.05rem; padding-right: 1.05rem; }
-  .about-team-card .team-claim { font-size: 1.4rem; }
-  .about-team-avatar { font-size: 5.5rem; }
 }
