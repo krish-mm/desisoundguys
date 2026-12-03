@@ -1959,7 +1959,17 @@ html.js #reviews .review-dot.is-on::before {
   .about-team-card .team-bio { padding-left: 1.05rem; padding-right: 1.05rem; }
 }
 
-/* /about/: text-only intro after the side video was removed, plus the closing CTA */
-#about .about-grid { grid-template-columns: 1fr; }
+/* /about/: text-only intro fills the wrap (no leftover two-col grid or 40rem measure) */
+#about .about-copy p { max-width: none; }
+#about .about-flex { max-width: none; }
+@media (min-width: 800px) {
+  #about .about-prose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    row-gap: 1.15em;
+  }
+  #about .about-prose p:first-child { grid-column: 1 / -1; }
+}
 .about-close .about-chips { margin-top: 0; }
 .about-close .about-page-cta { margin-top: 1.25rem; }
