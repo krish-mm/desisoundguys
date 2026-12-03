@@ -1883,7 +1883,6 @@ html.js #reviews .review-dot.is-on::before {
 }
 @media (max-width: 699px) {
   .areas-page .page-hero-fit-m .wrap { padding-top: calc(100vw / var(--hero-ar, 1.7778) + 0.25rem); padding-bottom: 1.45rem; }
-  .areas-page .page-hero-fit-m h1.page-h1-wide { font-size: clamp(3.15rem, 13vw, 3.8rem); }
   .areas-page .page-hero-fit-m .crumbs { margin-bottom: 0.4rem; }
   .areas-page .page-hero-fit-m .page-kicker { margin-bottom: 0.3rem; }
   .areas-page .page-hero-fit-m .page-lede { max-width: none; margin: 0.4rem 0 0.85rem; font-size: 1.125rem; }
