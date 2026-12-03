@@ -1958,3 +1958,8 @@ html.js #reviews .review-dot.is-on::before {
   .about-team-role,
   .about-team-card .team-bio { padding-left: 1.05rem; padding-right: 1.05rem; }
 }
+
+/* /about/: text-only intro after the side video was removed, plus the closing CTA */
+#about .about-grid { grid-template-columns: 1fr; }
+.about-close .about-chips { margin-top: 0; }
+.about-close .about-page-cta { margin-top: 1.25rem; }
