@@ -1796,7 +1796,5 @@ html.js #reviews .review-dot.is-on::before {
   html.js #reviews .review-dot::before { transition: none; }
 }
 
-/* Baraat sound: wide party photo under "What a baraat is". 4:3 centered crop on phones (separate mobile files), native wide crop from 700px up. */
-.page-photo { margin: 2.25rem 0 0; }
-.page-photo img { display: block; width: 100%; height: auto; border-radius: 2px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
-@media (min-width: 700px) { .page-photo img { aspect-ratio: 2000 / 762; } }
+/* Baraat sound hero: bright daytime photo, so dim it a little under the existing overlay to keep the white text readable */
+.page-hero-photo .page-hero-bg { filter: brightness(0.7); }
