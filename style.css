@@ -1958,3 +1958,18 @@ html.js #reviews .review-dot.is-on::before {
   .about-team-role,
   .about-team-card .team-bio { padding-left: 1.05rem; padding-right: 1.05rem; }
 }
+
+/* /about/: intro copy stacks at full wrap width, one paragraph under the next */
+#about .about-copy p { max-width: none; }
+#about .about-flex { max-width: none; }
+#about .about-prose p { margin-bottom: 1em; }
+#about .about-prose p:last-child { margin-bottom: 0; }
+/* Don't stack two full section paddings between SAVE IT and Meet the team. */
+#about { padding-bottom: 3rem; }
+#about + .about-team { padding-top: 3rem; }
+@media (max-width: 799px) {
+  #about { padding-bottom: 2.25rem; }
+  #about + .about-team { padding-top: 2.25rem; }
+}
+.about-close .about-chips { margin-top: 0; }
+.about-close .about-page-cta { margin-top: 1.25rem; }
