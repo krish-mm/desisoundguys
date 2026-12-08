@@ -139,7 +139,8 @@
         if (!res.ok || String(data.success) === "false") throw new Error(data.message || "failed");
         form.reset();
         guestAcked = null;
-        show("Got it. We’ll be in touch soon.");
+        window.location.assign("/thank-you/");
+        return;
       } catch (err) {
         show("Couldn’t send right now. Email desisoundguys@gmail.com or call (206) 388-8696.");
       } finally {
