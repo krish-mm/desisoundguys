@@ -1974,3 +1974,70 @@ html.js #reviews .review-dot.is-on::before {
 }
 .about-close .about-chips { margin-top: 0; }
 .about-close .about-page-cta { margin-top: 1.25rem; }
+
+/* Favorite vendors */
+.fav-intro { padding-top: 2.5rem; }
+.fav-intro h1 { max-width: 11ch; }
+.fav-grid {
+  list-style: none;
+  padding: 0;
+  margin: 2.25rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 720px) { .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .fav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fav-card {
+  background: var(--card);
+  border-top: 3px solid var(--red);
+  padding: 1.35rem 1.25rem 1.3rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fav-card-ours { background: #1c1012; }
+.fav-badge {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  margin-bottom: 0.95rem;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  letter-spacing: var(--track-display);
+  line-height: 1;
+}
+.fav-role {
+  margin: 0;
+  font-size: var(--label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red);
+}
+.fav-card h2 { font-size: clamp(1.7rem, 2.4vw, 2.05rem); margin: 0.3rem 0 0.55rem; }
+.fav-card .fav-role + h2 { margin-top: 0.2rem; }
+.fav-blurb { margin: 0 0 1.1rem; color: var(--muted); flex: 1; }
+.fav-link {
+  align-self: flex-start;
+  color: #fff;
+  text-decoration: none;
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.12rem;
+}
+.fav-link:hover { color: var(--red); border-color: var(--red); }
+.fav-cta-note {
+  max-width: 34rem;
+  margin: -0.6rem auto 1.5rem;
+  color: #fff;
+}
+@media (max-width: 799px) {
+  .fav-intro { padding-top: 1.75rem; }
+  .fav-intro h1 { max-width: 12ch; }
+}
