@@ -2020,8 +2020,13 @@ html.js #reviews .review-dot.is-on::before {
 .fav-card h2 { font-size: clamp(1.7rem, 2.4vw, 2.05rem); margin: 0.3rem 0 0.55rem; }
 .fav-card .fav-role + h2 { margin-top: 0.2rem; }
 .fav-blurb { margin: 0 0 1.1rem; color: var(--muted); flex: 1; }
+.fav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+}
 .fav-link {
-  align-self: flex-start;
   color: #fff;
   text-decoration: none;
   font-size: var(--label);
