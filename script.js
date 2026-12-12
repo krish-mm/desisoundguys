@@ -827,3 +827,11 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
 
   go(0, false);
 })();
+
+// Guide pages: the top clip loops silently; retry on first tap if the browser blocked autoplay (iOS Low Power Mode).
+(function () {
+  document.querySelectorAll("video.post-loop").forEach(function (v) {
+    v.muted = true; v.defaultMuted = true;
+    if (window.dsgPlay) window.dsgPlay(v, function () { return true; });
+  });
+})();

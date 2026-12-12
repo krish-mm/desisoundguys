@@ -2087,3 +2087,22 @@ html.js #reviews .review-dot.is-on::before {
 }
 .svc-map-main .m-lbl-se { display: none; }
 @media (max-width: 999px) { .svc-map-main .m-hov { display: none; } .svc-map-inset .m-lbl { font-size: 12px; } }
+
+/* /blog/: recap mosaic hero (real recap frames, dimmed) */
+.page-hero-pic { display: contents; }
+.page-hero.page-hero-mosaic { background: var(--bg); min-height: clamp(22rem, 34vw, 28rem); border-bottom: 2px solid var(--red); }
+.page-hero-mosaic .page-hero-bg { object-position: center; }
+.page-hero-mosaic .page-hero-overlay {
+  background:
+    radial-gradient(ellipse 60% 90% at 8% 100%, rgba(225, 29, 46, 0.28) 0%, rgba(225, 29, 46, 0) 70%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.6) 50%, rgba(10, 10, 10, 0.12) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.05) 35%, rgba(10, 10, 10, 0.8) 100%);
+}
+@media (max-width: 799px) {
+  .page-hero.page-hero-mosaic { min-height: 21rem; }
+  .page-hero-mosaic .page-hero-overlay {
+    background:
+      radial-gradient(ellipse 90% 70% at 0% 100%, rgba(225, 29, 46, 0.26) 0%, rgba(225, 29, 46, 0) 70%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.5) 45%, rgba(10, 10, 10, 0.9) 100%);
+  }
+}
