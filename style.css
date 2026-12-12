@@ -2046,3 +2046,44 @@ html.js #reviews .review-dot.is-on::before {
   .fav-intro { padding-top: 1.75rem; }
   .fav-intro h1 { max-width: 12ch; }
 }
+
+/* /service-areas/: US map hero (replaces the old photo). Greys + the one brand red only. */
+.svc-map-wrap { --map-off: rgba(255, 255, 255, 0.12); --map-on: rgba(255, 255, 255, 0.2); margin: 2rem 0 0; }
+.page-hero.page-hero-map { min-height: 0; background: var(--bg); align-items: start; }
+.page-hero-map .wrap { padding-bottom: 3rem; }
+.svc-maps { display: grid; gap: 1.25rem; align-items: end; }
+.svc-map { display: block; width: 100%; height: auto; }
+.svc-map path.m-st, .svc-map a.m-st path { fill: var(--map-off); stroke: var(--bg); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.svc-map path.m-st.is-on, .svc-map a.m-st path { fill: var(--map-on); }
+.svc-map a.m-st:hover path { fill: rgba(255, 255, 255, 0.35); }
+.svc-map .m-lead line { stroke: rgba(255, 255, 255, 0.45); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.svc-map .m-lead circle { fill: rgba(255, 255, 255, 0.55); }
+.svc-map .m-city { cursor: pointer; outline: none; }
+.svc-map .m-hit { fill: transparent; }
+.svc-map .m-note { fill: var(--red); stroke: var(--bg); stroke-width: 1.6; paint-order: stroke; vector-effect: non-scaling-stroke; }
+.svc-map .is-sec .m-note { stroke-width: 0.9; }
+.svc-map-inset .is-sec .m-note { stroke-width: 0.7; }
+.svc-map .m-lbl { font: 400 15px var(--sans); letter-spacing: 0.02em; fill: #fff; stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+.svc-map .m-hov { opacity: 0; transition: opacity 0.15s; }
+.svc-map .m-city:hover .m-hov, .svc-map .m-city:focus-visible .m-hov { opacity: 1; }
+.svc-map .m-city:hover .m-note, .svc-map .m-city:focus-visible .m-note { stroke: #fff; stroke-width: 2.2; }
+.svc-map .m-city:focus-visible .m-hit { stroke: #fff; stroke-width: 1.5; }
+.svc-map .m-window { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.svc-map .m-frame { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.svc-inset { margin: 0; min-width: 0; }
+.svc-maps > * { min-width: 0; }
+.svc-map-main { max-width: 100%; }
+.svc-inset-title { margin: 0 0 0.4rem; font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+.svc-map-swipe { display: none; }
+.svc-map-cap { margin: 0.9rem 0 0; font-size: var(--label); letter-spacing: 0.02em; color: var(--muted); }
+@media (min-width: 1000px) {
+  .svc-maps { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (max-width: 699px) {
+  .svc-map-swipe { display: none; }
+  .svc-inset-scroll { overflow: visible; }
+  .svc-map-main .m-lbl { font-size: 24px; }
+  .svc-map-inset .m-lbl { font-size: 12px; }
+}
+.svc-map-main .m-lbl-se { display: none; }
+@media (max-width: 999px) { .svc-map-main .m-hov { display: none; } .svc-map-inset .m-lbl { font-size: 12px; } }
