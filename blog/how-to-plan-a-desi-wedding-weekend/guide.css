@@ -562,3 +562,33 @@ html.wk-modal-open,html.wk-modal-open body{overflow:hidden}
  .wkg .split-panel{display:none}
  .wkg .split-photo::before{background:linear-gradient(0deg,rgba(15,15,15,.6),transparent 60%)}
 }
+
+/* ===== closing block "Planning your weekend?" (premium photo panel) ===== */
+.wkg .wk-close{position:relative;isolation:isolate;overflow:hidden;margin-top:1.6rem;border-radius:26px;border:1px solid rgba(225,29,46,.45);box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 70px -25px rgba(225,29,46,.6);background:#0c0c0c}
+.wkg .wk-close-bg{position:absolute;inset:0;z-index:-2}
+.wkg .wk-close-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.05) contrast(1.05)}
+.wkg .wk-close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,10,10,.96) 0%,rgba(10,10,10,.88) 45%,rgba(10,10,10,.55) 100%),radial-gradient(70% 90% at 0% 100%,rgba(225,29,46,.55),rgba(225,29,46,0) 65%)}
+.wkg .wk-close::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e11d2e,#ff6b77 40%,rgba(225,29,46,0));z-index:1}
+.wkg .wk-close-in{position:relative;padding:2.8rem 2.8rem 2.4rem;max-width:46rem}
+.wkg .wk-close .kick{margin:0 0 .6rem}
+.wkg .wk-close-h{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,6vw,5.4rem);line-height:.86;letter-spacing:.01em;margin:0 0 1.1rem;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.wkg .wk-close-h span{color:var(--red);text-shadow:0 0 50px rgba(225,29,46,.55)}
+.wkg .wk-close-copy{font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.86);margin:0 0 1.4rem;max-width:40rem}
+.wkg .keep ul.wk-close-trust{display:flex;flex-wrap:wrap;list-style:none!important;display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.7rem!important;padding:0!important}
+.wkg .keep ul.wk-close-trust li{width:auto;margin:0!important;padding:.5rem .9rem .5rem .75rem!important;display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.86rem;color:#fff;line-height:1.2}
+.wkg .keep ul.wk-close-trust li::before{display:none!important}
+.wkg .wk-close-trust .ic{color:#ff6b77;flex:none}
+.wkg .wk-close-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.wkg .wk-close-btns .b{font-size:1rem;padding:1rem 1.6rem}
+.wkg .wk-close-alt{margin:.9rem 0 0;font-size:.9rem;color:rgba(255,255,255,.7)}
+.wkg .wk-close-recaps{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;color:rgba(255,255,255,.7)}
+@media (max-width:760px){
+ .wkg .wk-close{border-radius:22px}
+ .wkg .wk-close::before{background:linear-gradient(180deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.92) 55%,rgba(10,10,10,.96) 100%),radial-gradient(90% 60% at 0% 100%,rgba(225,29,46,.5),rgba(225,29,46,0) 70%)}
+ .wkg .wk-close-in{padding:2rem 1.3rem 1.7rem}
+ .wkg .wk-close-h{font-size:3.3rem}
+ .wkg .wk-close-copy{font-size:1rem}
+ .wkg .wk-close-trust li{font-size:.82rem}
+ .wkg .wk-close-btns{flex-direction:column}
+ .wkg .wk-close-btns .b{justify-content:center;text-align:center}
+}
