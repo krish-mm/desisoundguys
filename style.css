@@ -2046,3 +2046,31 @@ html.js #reviews .review-dot.is-on::before {
   .fav-intro { padding-top: 1.75rem; }
   .fav-intro h1 { max-width: 12ch; }
 }
+
+/* /service-areas/: US map hero (replaces the old photo). Greys + the one brand red only. */
+.svc-map-wrap { --map-off: rgba(255, 255, 255, 0.12); --map-on: rgba(255, 255, 255, 0.2); margin: 2rem 0 0; }
+.page-hero.page-hero-map { min-height: 0; background: var(--bg); align-items: start; }
+.page-hero-map .wrap { padding-bottom: 3rem; }
+.svc-map { display: block; width: 100%; height: auto; overflow: visible; }
+.svc-map path.m-st, .svc-map a.m-st path { fill: var(--map-off); stroke: var(--bg); stroke-width: 0.6; stroke-linejoin: round; }
+.svc-map path.m-st.is-on, .svc-map a.m-st path { fill: var(--map-on); }
+.svc-map a.m-st:hover path, .svc-map a.m-st:focus-visible path { fill: rgba(255, 255, 255, 0.35); }
+.svc-map .m-lead line { stroke: rgba(255, 255, 255, 0.45); stroke-width: 0.5; }
+.svc-map .m-lead circle { fill: rgba(255, 255, 255, 0.45); }
+.svc-map .m-city { cursor: pointer; outline: none; }
+.svc-map .m-hit { fill: transparent; }
+.svc-map .m-note { fill: var(--red); stroke: var(--bg); stroke-width: 2.6; paint-order: stroke; }
+.svc-map .m-lbl { font: 400 7px var(--sans); letter-spacing: 0.02em; fill: #fff; stroke: var(--bg); stroke-width: 2.2; paint-order: stroke; stroke-linejoin: round; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.svc-map .to-left .m-lbl { text-anchor: end; }
+.svc-map .to-top .m-lbl { text-anchor: middle; }
+.svc-map .is-hub .m-lbl, .svc-map .m-city:hover .m-lbl, .svc-map .m-city:focus-visible .m-lbl { opacity: 1; }
+.svc-map .m-city:hover .m-note, .svc-map .m-city:focus-visible .m-note { stroke: #fff; stroke-width: 1.8; }
+.svc-map .m-city:focus-visible .m-hit { stroke: #fff; stroke-width: 0.5; }
+.svc-map-swipe { display: none; }
+@media (max-width: 699px) { .svc-map-swipe { display: inline; } }
+.svc-map-cap { margin: 0.75rem 0 0; font-size: var(--label); letter-spacing: 0.02em; color: var(--muted); }
+.svc-map-scroll { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-composite: intersect; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -1.25rem; padding: 0 1.25rem; }
+@media (max-width: 699px) {
+  .svc-map-scroll .svc-map { width: 780px; max-width: none; }
+  .svc-map .m-lbl { font-size: 6.4px; }
+}
