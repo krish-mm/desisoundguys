@@ -764,7 +764,17 @@
     <section id="call" class="cta-band is-red">
       <div class="wrap cta-inner reveal">
         <h2>You name the date.<br>We take it from there.</h2>
-        <p><a class="btn btn-primary" href="tel:+12063888696">Call Krish · (206) 388-8696</a></p>
+        <p class="cta-btns"><a class="btn btn-primary" href="tel:+12063888696">Call Krish · (206) 388-8696</a> <a class="btn btn-outline" href="/blog/how-to-plan-a-desi-wedding-weekend/">Wedding planning guide</a></p>
+        <style>
+          #call .cta-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.8rem}
+          #call .cta-btns .btn{font-size:.9375rem;padding:.95rem 1.6rem}
+          #call .cta-btns .btn-outline{border-color:#fff;border-width:2px;color:#fff;background:transparent}
+          #call .cta-btns .btn-outline:hover,#call .cta-btns .btn-outline:focus-visible{background:#fff;color:#0a0a0a;border-color:#fff}
+          @media (max-width:560px){
+            #call .cta-btns{flex-direction:column;align-items:stretch;max-width:20rem;margin-inline:auto}
+            #call .cta-btns .btn{justify-content:center;text-align:center}
+          }
+        </style>
       </div>
     </section>
 
