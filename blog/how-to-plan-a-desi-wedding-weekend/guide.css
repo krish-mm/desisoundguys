@@ -592,3 +592,7 @@ html.wk-modal-open,html.wk-modal-open body{overflow:hidden}
  .wkg .wk-close-btns{flex-direction:column}
  .wkg .wk-close-btns .b{justify-content:center;text-align:center}
 }
+
+/* uplights card: minimum 40 note */
+.wkg .ul-min{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 1rem;font-size:.88rem;color:rgba(255,255,255,.78)}
+.wkg .ul-min b{font-family:var(--display);font-weight:400;font-size:1.15rem;letter-spacing:.04em;padding:.2rem .6rem;border-radius:999px;background:rgba(225,29,46,.18);border:1px solid rgba(225,29,46,.5);color:#fff}
