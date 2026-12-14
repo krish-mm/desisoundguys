@@ -1,0 +1,57 @@
+{
+  "$comment": "Layout check config. See .github/layout-check/README.md. Every ignore entry needs a reason.",
+  "viewports": [
+    "1280x720",
+    "1366x768",
+    "1440x900",
+    "1536x864",
+    "1920x1080",
+    "768x1024",
+    "390x844"
+  ],
+  "screenshotViewports": [
+    "1366x768",
+    "390x844"
+  ],
+  "corePages": [
+    "/",
+    "/led-walls/",
+    "/wedding-lighting/",
+    "/blog/",
+    "/desi-wedding-dj-nashville/",
+    "/blog/birmingham-mela-2023/"
+  ],
+  "tolerances": {
+    "centerPx": 8,
+    "centerPct": 2,
+    "overflowPx": 1,
+    "minFontPx": 12,
+    "maxLineChars": 110,
+    "oversizeMediaVh": 1.5,
+    "overlapRatio": 0.25,
+    "minLabelFontPx": 11,
+    "blankInkRatio": 0.004,
+    "blankScale": 0.25
+  },
+  "containerSelectors": [
+    "main",
+    "main article",
+    ".wrap"
+  ],
+  "ignoreSelectors": [
+    ".sr-only",
+    ".skip"
+  ],
+  "ignoreByCheck": {},
+  "ignorePages": [],
+  "ignore": [],
+  "warnOnly": [],
+  "consoleIgnore": [],
+  "allowedThirdPartyHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "i.ytimg.com",
+    "img.youtube.com"
+  ],
+  "maxPagesForSharedAssetChange": 30
+}
