@@ -429,6 +429,62 @@ document.querySelectorAll('.yt-card').forEach(bindYt);
   dialog.addEventListener('close', cleanup);
 })();
 
+// Deep links to an effect explainer: /#fx-<name> (e.g. /#fx-led-video-wall) scrolls to
+// "Effects decoded" and opens that tile's dialog exactly as a click on the tile would.
+// Works on page load and on hashchange. Closing and focus handling are unchanged.
+(function () {
+  var dialog = document.getElementById('fx-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  function tileFromHash() {
+    var m = /^#fx-([a-z0-9-]+)$/i.exec(window.location.hash || '');
+    if (!m) return null;
+    var name = m[1];
+    if (!document.getElementById('fx-' + name)) return null;
+    var btn = null;
+    document.querySelectorAll('.fx-btn[data-fx]').forEach(function (b) { if (!btn && b.dataset.fx === name) btn = b; });
+    return btn;
+  }
+  function openFromHash() {
+    var btn = tileFromHash();
+    if (!btn) return;
+    var section = document.getElementById('effects') || btn;
+    // Put the section in view instantly (no long smooth scroll), then open like a click.
+    try { section.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    catch (err) { section.scrollIntoView(); }
+    btn.click();
+  }
+  function settle() {
+    // Layout above can still shift while images/video posters load; keep the section in view.
+    if (!tileFromHash() || !dialog.open) return;
+    var section = document.getElementById('effects');
+    if (!section) return;
+    [60, 400, 1200].forEach(function (ms) {
+      setTimeout(function () {
+        if (!dialog.open || !tileFromHash()) return;
+        if (Math.abs(section.getBoundingClientRect().top - 80) < 4) return;
+        try { section.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+        catch (err) { section.scrollIntoView(); }
+      }, ms);
+    });
+  }
+  function onLoad() {
+    openFromHash();
+    if (!tileFromHash()) return;
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle);
+    // Keyboard users: land on Close like a click does (the browser's own load-time focus reset can drop it).
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var closeBtn2 = dialog.querySelector('.fx-close');
+        if (dialog.open && closeBtn2 && !dialog.contains(document.activeElement)) closeBtn2.focus({ preventScroll: true });
+      }, 0);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onLoad);
+  else onLoad();
+  window.addEventListener('hashchange', openFromHash);
+})();
+
 // ===== Alive 1: index children so they cascade =====
 document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-grid").forEach(function (g) {
   Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--i", i); });
