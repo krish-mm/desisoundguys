@@ -1,0 +1,104 @@
+/* Glossary page. Uses the site's colors, fonts and spacing from style.css. */
+.gl-intro { padding-bottom: 2rem; }
+.gl-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.4rem; }
+.gl-jump a {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  color: #fff;
+  text-decoration: none;
+  font-size: var(--label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.gl-jump a:hover { border-color: var(--red); background: var(--red); }
+.gl-djnote { max-width: 38rem; margin: 0 0 1.6rem; padding-left: 1rem; border-left: 3px solid var(--red); color: var(--muted); }
+.gl-djnote strong { color: #fff; }
+.gl-search { max-width: 38rem; margin: 0; }
+.gl-search label { display: block; font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; }
+.gl-search-row { display: flex; gap: 0.5rem; }
+.gl-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--card);
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+}
+.gl-search input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+.gl-clear {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  padding: 0 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+.gl-clear:hover { background: #fff; color: #0a0a0a; }
+.gl-count { margin: 0.55rem 0 0; font-size: var(--label); color: var(--muted); }
+
+/* Sticky A-Z bar sits right under the sticky site header */
+.gl-bar {
+  position: sticky;
+  top: calc(var(--header) - 16px); /* the site header shrinks by 16px once the page scrolls */
+  z-index: 40;
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.gl-az { list-style: none; display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0.4rem 0; }
+.gl-az li { margin: 0; }
+.gl-az a {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 2rem;
+  padding: 0 0.15rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.gl-az a:hover, .gl-az a:focus-visible { background: var(--red); border-color: var(--red); }
+.gl-az a[aria-disabled="true"] { opacity: 0.25; pointer-events: none; }
+@media (min-width: 700px) { .gl-az a { min-width: 2.2rem; } .gl-az { gap: 4px; } }
+
+.gl-section { padding: 3rem 0 1rem; }
+.gl-section + .gl-section { padding-top: 2rem; }
+.gl-section-lede { color: var(--muted); max-width: 38rem; margin: 0 0 1.5rem; }
+.gl-group[hidden], .gl-term[hidden], .gl-section[hidden], .gl-empty[hidden], .gl-clear[hidden] { display: none !important; }
+.gl-letter {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--red);
+  margin: 2rem 0 0.4rem;
+  scroll-margin-top: calc(var(--header) + 4.75rem);
+}
+.gl-list { margin: 0; padding: 0; }
+.gl-term {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header) + 4.75rem);
+}
+.gl-term:target { background: rgba(225, 29, 46, 0.1); box-shadow: -1rem 0 0 rgba(225, 29, 46, 0.1), 1rem 0 0 rgba(225, 29, 46, 0.1); }
+.gl-term dt { font-family: var(--display); font-size: 1.9rem; line-height: 1.05; letter-spacing: var(--track-display); margin: 0; }
+.gl-pron { display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: var(--label); letter-spacing: 0.04em; color: var(--muted); }
+.gl-term dd { margin: 0; min-width: 0; }
+.gl-term dd p { margin: 0 0 0.5rem; max-width: 42rem; }
+.gl-more { font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.gl-more:hover { color: var(--red); }
+@media (min-width: 800px) {
+  .gl-term { grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
+  .gl-letter { font-size: 3.6rem; }
+}
+.gl-empty { padding: 2rem 0; color: var(--muted); }
+.gl-empty a { color: #fff; }
