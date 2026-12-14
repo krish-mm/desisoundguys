@@ -450,7 +450,7 @@ def build_report(results, pages, cfg, notes, elapsed, run_url):
             L.append("| %s | %s | %s | %s | %s | %s |" % (code(k[1]), v, i["check"], code(md(i.get("selector", ""))[:90]) if i.get("selector") else "", md(i.get("text", ""))[:70], md(i.get("detail", ""))[:240]))
         if len(items) > 150:
             L.append("| … | | | | | %d more in results.json |" % (len(items) - 150))
-    L += ["", "<sub>Allowlist and tolerances: .github/layout-check/qa-layout.config.json · how-to: docs/layout-check.md</sub>"]
+    L += ["", "<sub>Allowlist and tolerances: .github/layout-check/qa-layout.config.json · how-to: .github/layout-check/README.md</sub>"]
     return "\n".join(L), nf, nw
 
 def print_console(results):

@@ -1,5 +1,5 @@
 {
-  "$comment": "Layout check config. See docs/layout-check.md. Every ignore entry needs a reason.",
+  "$comment": "Layout check config. See .github/layout-check/README.md. Every ignore entry needs a reason.",
   "viewports": [
     "1280x720",
     "1366x768",

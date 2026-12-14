@@ -3,7 +3,7 @@ name: Layout check
 # Loads changed pages in headless Chromium at laptop, desktop, tablet and phone sizes and
 # fails when text overflows, gets clipped, stays invisible, sits off-center, collides, or
 # when CSS/JS fails to load. Config + allowlist: .github/layout-check/qa-layout.config.json
-# How-to: docs/layout-check.md
+# How-to: .github/layout-check/README.md
 
 on:
   pull_request:
