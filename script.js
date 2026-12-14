@@ -229,6 +229,23 @@
     if (reduceClips.addEventListener) reduceClips.addEventListener("change", sync);
   });
 
+  // Featured loop clips (video[data-loop-clip]): play only in view; with Reduce Motion they stay on the
+  // poster and get native controls so a visitor can still press play.
+  document.querySelectorAll("video[data-loop-clip]").forEach((clip) => {
+    let inView = false;
+    clip.muted = true;
+    const sync = () => {
+      if (reduceClips.matches) { clip.pause(); clip.controls = true; return; }
+      clip.controls = false;
+      if (!inView) { clip.pause(); return; }
+      window.dsgPlay(clip, function () { return inView && !reduceClips.matches; });
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(clip);
+    } else { inView = true; sync(); }
+    if (reduceClips.addEventListener) reduceClips.addEventListener("change", sync);
+  });
+
   // Photos + lightbox
   // Gallery stays hidden (and unprobed) until real photos are added and the section is un-hidden
   const shots = Array.from(document.querySelectorAll("#gallery:not([hidden]) .shot[data-photo]"));
