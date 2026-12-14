@@ -2136,3 +2136,6 @@ html.js #reviews .review-dot.is-on::before {
 @media (max-width: 699px) {
   .feature-clip-frame { border-radius: 12px; }
 }
+
+/* Deep links /#fx-<effect>: keep the Effects decoded heading clear of the sticky header */
+#effects { scroll-margin-top: calc(var(--header) + 0.5rem); }
