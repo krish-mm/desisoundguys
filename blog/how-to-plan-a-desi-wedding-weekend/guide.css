@@ -596,3 +596,14 @@ html.wk-modal-open,html.wk-modal-open body{overflow:hidden}
 /* uplights card: minimum 40 note */
 .wkg .ul-min{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 1rem;font-size:.88rem;color:rgba(255,255,255,.78)}
 .wkg .ul-min b{font-family:var(--display);font-weight:400;font-size:1.15rem;letter-spacing:.04em;padding:.2rem .6rem;border-radius:999px;background:rgba(225,29,46,.18);border:1px solid rgba(225,29,46,.5);color:#fff}
+
+/* Layout check fixes: itinerary chips (OPTIONAL / BUFFER) stay inside the day card on tablet columns */
+@media (min-width: 761px) and (max-width: 1000px) {
+ .wkg .day ol{padding-left:.9rem;padding-right:.9rem}
+ .wkg .day li{gap:.5rem}
+ .wkg .day li em{padding:.2rem .4rem;letter-spacing:.08em}
+}
+/* Layout check fixes: photo captions at least 12px on phones */
+@media (max-width: 760px) {
+ .wkg .ev-banner.duo figcaption,.wkg .split-photo figcaption{font-size:.75rem}
+}
