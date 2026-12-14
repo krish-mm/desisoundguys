@@ -2139,3 +2139,17 @@ html.js #reviews .review-dot.is-on::before {
 
 /* Deep links /#fx-<effect>: keep the Effects decoded heading clear of the sticky header */
 #effects { scroll-margin-top: calc(var(--header) + 0.5rem); }
+
+/* Layout check fixes: on phones, page hero and blog post columns get slightly narrower side gutters (16px instead of 20px) and page hero
+   headings may use 4px of that gutter on each side, so long place names like MURFREESBORO fit.
+   Heading size, letter-spacing and line breaks are unchanged. */
+@media (max-width: 430px) {
+  .page-hero .wrap, .post .wrap { width: min(100% - 2rem, var(--max)); }
+  .page-hero h1 { margin-inline: -0.25rem; }
+}
+/* Layout check fixes: phone video carousel controls fit 10 dots without pushing the next arrow off-screen */
+@media (max-width: 699px) {
+  .yt-nav { gap: 0.25rem; }
+  .yt-dots { gap: 0; min-width: 0; }
+  .yt-dot { flex: 0 1 24px; min-width: 22px; }
+}
