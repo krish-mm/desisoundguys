@@ -1,0 +1,117 @@
+name: Layout check
+
+# Loads changed pages in headless Chromium at laptop, desktop, tablet and phone sizes and
+# fails when text overflows, gets clipped, stays invisible, sits off-center, collides, or
+# when CSS/JS fails to load. Config + allowlist: .github/layout-check/qa-layout.config.json
+# How-to: docs/layout-check.md
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Test every URL in sitemap.xml (about 30 min)"
+        type: boolean
+        default: false
+      pages:
+        description: "Optional page paths, space separated (e.g. /led-walls/ /blog/1-led-wall-vs-3-led-walls/)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: layout-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: "1.65.3"
+
+jobs:
+  layout:
+    name: Layout & text check
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: pip install "playwright==${PLAYWRIGHT_VERSION}"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Install Chromium system deps (cached browser)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: python -m playwright install-deps chromium
+
+      - name: Run layout check
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          INPUT_ALL: ${{ inputs.all }}
+          INPUT_PAGES: ${{ inputs.pages }}
+          LAYOUT_CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -o pipefail
+          args=()
+          if [ "$EVENT" = "pull_request" ]; then
+            args=(--base "origin/$BASE_REF")
+          elif [ "$EVENT" = "push" ]; then
+            if [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+              args=(--base "$BEFORE_SHA")
+            fi
+          elif [ "$INPUT_ALL" = "true" ]; then
+            args=(--all)
+          elif [ -n "$INPUT_PAGES" ]; then
+            read -r -a pages <<< "$INPUT_PAGES"
+            args=(--pages "${pages[@]}")
+          fi
+          python .github/layout-check/layout_check.py "${args[@]}" --workers 4 --out layout-report
+
+      - name: Upload screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-check-report
+          path: layout-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Comment on the PR
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'layout-report/summary.md';
+            if (!fs.existsSync(path)) return;
+            let body = fs.readFileSync(path, 'utf8');
+            if (body.length > 64000) body = body.slice(0, 64000) + '\n\n…truncated, see the job summary.';
+            const marker = '<!-- dsg-layout-check -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
