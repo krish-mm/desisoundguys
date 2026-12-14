@@ -2039,7 +2039,8 @@ html.js #reviews .review-dot.is-on::before {
   padding-bottom: 0.12rem;
 }
 .fav-link:hover { color: var(--red); border-color: var(--red); }
-.fav-cta-note {
+/* Scoped under .cta-band so the note's auto side margins beat `.cta-band p { margin: 0 }` and keep it centered */
+.cta-band .fav-cta-note {
   max-width: 34rem;
   margin: -0.6rem auto 1.5rem;
   color: #fff;
