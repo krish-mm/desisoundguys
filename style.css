@@ -2153,3 +2153,23 @@ html.js #reviews .review-dot.is-on::before {
   .yt-dots { gap: 0; min-width: 0; }
   .yt-dot { flex: 0 1 24px; min-width: 22px; }
 }
+
+/* Homepage "For DJs" band: resources row for DJs and aspiring DJs */
+.for-djs-res { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0.4); padding-top: 1.1rem; margin-top: 0.5rem; }
+.for-djs-label { margin: 0 0 0.7rem; font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; color: #fff; }
+.for-djs-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; margin: 0; padding: 0; }
+.for-djs-links li { margin: 0; }
+.for-djs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+a.for-djs-link:hover { background: #fff; color: var(--red); }
+.for-djs-link.is-soon { border-style: dashed; border-color: rgba(255, 255, 255, 0.7); font-weight: 400; color: rgba(255, 255, 255, 0.92); cursor: default; }
+.for-djs-tag { font-size: var(--label); letter-spacing: var(--track-label); text-transform: uppercase; background: #0a0a0a; color: #fff; padding: 0.15rem 0.5rem; border-radius: 2px; }
