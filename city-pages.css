@@ -1,0 +1,18 @@
+/* City and rental pages: Nashville hub, Nashville services, Birmingham LED wall */
+.city-stats { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.city-stats ul { list-style: none; margin: 0 auto; padding-top: 1.4rem; padding-bottom: 1.4rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); text-align: center; }
+@media (min-width: 800px) { .city-stats ul { grid-template-columns: repeat(4, 1fr); } }
+.city-stats li { margin: 0; display: grid; gap: 0.2rem; }
+.city-stats strong { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; letter-spacing: var(--track-display); color: #fff; }
+.city-stats strong .star { width: 0.7em; height: 0.7em; vertical-align: 0.05em; color: var(--red); }
+.city-stats span { color: var(--muted); font-size: var(--label); }
+.city-venues { margin: 1.5rem 0 0; color: var(--muted); max-width: 46rem; line-height: 1.6; }
+.city-venues strong { color: #fff; }
+.city-quote { margin: 2rem 0 0; padding: 1.4rem 1.5rem; background: var(--card); border-top: 3px solid var(--red); max-width: 48rem; }
+.city-quote blockquote { margin: 0; }
+.city-quote blockquote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.45; }
+.city-quote figcaption { margin-top: 0.8rem; color: var(--muted); font-size: var(--label); }
+.city-checklist { margin: 1rem 0 1.5rem; padding-left: 1.2rem; max-width: 42rem; }
+.city-checklist li { margin: 0.35rem 0; }
+.page-section p.after-steps { margin-top: 1.25rem; }
+.confirm-flag { background: #ffd54a; color: #111; padding: 0.1rem 0.35rem; font-weight: 600; }
