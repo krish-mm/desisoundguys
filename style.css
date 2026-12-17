@@ -2180,3 +2180,57 @@ a.for-djs-link:hover { background: #fff; color: var(--red); }
 
 /* Keyword line under a slang H2 */
 .h2-sub { display: block; margin-top: 0.5rem; font-family: var(--sans); font-size: clamp(0.95rem, 1.6vw, 1.15rem); font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--muted); line-height: 1.35; }
+
+/* ===== Site-wide formatting consistency (#80) ===== */
+/* Intro copy blocks keep the same left edge as every other section; only the text measure is capped */
+.wrap.prose { max-width: none; }
+.wrap.prose > * { max-width: 42rem; }
+/* A heading-less block that continues the section above it */
+.page-section:has(+ .page-section-cont) { padding-bottom: 0; }
+.page-section.page-section-cont { padding-top: 1.5rem; }
+
+/* Event recaps: even rows no matter the thumbnail's shape (portrait IG + landscape YouTube) */
+.event-picks img { contain: size; align-self: stretch; height: 100%; min-height: 5.5rem; }
+.event-picks a { align-items: stretch; }
+.event-picks a > div { align-self: center; }
+@media (max-width: 799px) { .event-picks img { min-height: 6rem; } }
+/* Laptop/desktop: the same even 4-up card grid as /nashville/ "Recent Nashville events" */
+@media (min-width: 1000px) {
+  .event-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .event-picks li { display: flex; min-width: 0; }
+  .event-picks a { display: flex; flex-direction: column; width: 100%; min-height: 0; align-items: stretch; gap: 0; background: var(--card); }
+  .event-picks img { contain: none; display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
+  .event-picks img.thumb-right { object-position: 80% center; }
+  .event-picks h3 { margin: 0.85rem 0.9rem 0.25rem; font-size: 1.35rem; line-height: 1.05; }
+  .event-picks a > div { display: flex; flex-direction: column; flex: 1 1 auto; align-self: stretch; }
+  .event-picks p { margin: auto 0.9rem 0.9rem; }
+  .event-picks a:hover img { opacity: 0.92; }
+}
+
+/* "Also covering" / "Pairs well with" chips: one boxed style on every page */
+.also-cover:not(.svc-deeper) li a { display: inline-block; color: #fff; font-size: var(--label); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); padding: 0.35rem 0.7rem; }
+.also-cover:not(.svc-deeper) li a:hover { color: #fff; border-color: var(--red); }
+
+/* City skyline heroes (Desi maximalist art): keep the DSG logo + city lockup clear of the heading at every width */
+.desi-skyline-hero .page-hero-bg, .desi-skyline-hero-hub .page-hero-bg { object-position: 50% 0; }
+@media (min-width: 1280px) {
+  .desi-skyline-hero.page-hero { min-height: calc(56.25vw + 10.5rem); }
+  .desi-skyline-hero .page-hero-bg { inset: 0 0 auto 0; height: auto; aspect-ratio: 16/9; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 84%, transparent 100%); }
+  .desi-skyline-hero-hub.page-hero { min-height: max(clamp(22rem, 56.25vw, 45rem), 56.25vw); }
+}
+@media (min-width: 700px) and (max-width: 1279px) {
+  .desi-skyline-hero.page-hero.page-hero-cover, .desi-skyline-hero-hub.page-hero.page-hero-cover { min-height: 0; }
+  .desi-skyline-hero::before, .desi-skyline-hero-hub::before { content: ""; position: absolute; inset: -24px; background: var(--hero-bg) center/cover no-repeat; filter: blur(22px) brightness(.45); }
+  .desi-skyline-hero .page-hero-bg, .desi-skyline-hero-hub .page-hero-bg { inset: 0 0 auto 0; height: auto; aspect-ratio: var(--hero-ar, 1.7778); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .desi-skyline-hero .wrap, .desi-skyline-hero-hub .wrap { padding-top: calc(100vw / var(--hero-ar, 1.7778) + 1rem); }
+}
+
+/* Homepage "Call Krish" CTA buttons (moved from an inline <style>) */
+#call .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem; }
+#call .cta-btns .btn { font-size: .9375rem; padding: .95rem 1.6rem; }
+#call .cta-btns .btn-outline { border-color: #fff; border-width: 2px; color: #fff; background: transparent; }
+#call .cta-btns .btn-outline:hover, #call .cta-btns .btn-outline:focus-visible { background: #fff; color: #0a0a0a; border-color: #fff; }
+@media (max-width: 560px) {
+  #call .cta-btns { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
+  #call .cta-btns .btn { justify-content: center; text-align: center; }
+}
