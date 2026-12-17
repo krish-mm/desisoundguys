@@ -16,3 +16,32 @@
 .city-checklist li { margin: 0.35rem 0; }
 .page-section p.after-steps { margin-top: 1.25rem; }
 .confirm-flag { background: #ffd54a; color: #111; padding: 0.1rem 0.35rem; font-weight: 600; }
+
+/* /nashville/ "Recent Nashville events": even card grid on laptop/desktop (mixed portrait IG + landscape YouTube thumbs). Mobile keeps the list. */
+@media (min-width: 1000px) {
+  .event-picks.event-picks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .event-picks-grid li { display: flex; min-width: 0; }
+  .event-picks-grid a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    align-items: stretch;
+    gap: 0;
+    background: var(--card);
+  }
+  .event-picks-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+  .event-picks-grid img.thumb-right { object-position: 80% center; }
+  .event-picks-grid h3 { margin: 0.85rem 0.9rem 0.25rem; font-size: 1.35rem; line-height: 1.05; }
+  .event-picks-grid a > div { display: flex; flex-direction: column; flex: 1 1 auto; }
+  .event-picks-grid p { margin: auto 0.9rem 0.9rem; }
+  .event-picks-grid a:hover img { opacity: 0.92; }
+}
