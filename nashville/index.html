@@ -29,17 +29,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/city-pages.css">
-  <style>
-    /* Nashville Desi skyline hero: keep the DSG logo + NASHVILLE lockup clear of the heading at every width */
-    .nashville-desi-hero .page-hero-bg{object-position:50% 0}
-    @media (min-width:1280px){.nashville-desi-hero.page-hero{min-height:max(clamp(22rem,56.25vw,45rem),56.25vw)}}
-    @media (min-width:700px) and (max-width:1279px){
-      .nashville-desi-hero.page-hero.page-hero-cover{min-height:0}
-      .nashville-desi-hero::before{content:"";position:absolute;inset:-24px;background:var(--hero-bg) center/cover no-repeat;filter:blur(22px) brightness(.45)}
-      .nashville-desi-hero .page-hero-bg{inset:0 0 auto 0;height:auto;aspect-ratio:var(--hero-ar,1.7778);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
-      .nashville-desi-hero .wrap{padding-top:calc(100vw / var(--hero-ar,1.7778) + 1rem)}
-    }
-  </style>
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
 {
@@ -183,7 +172,7 @@
   </header>
 
 <main id="content">
-<section class="page-hero page-hero-cover page-hero-fit-m nashville-desi-hero" style="--hero-bg:url(/media/heroes/nashville-desi-skyline-960.webp);--hero-ar:1.7778;--hero-pos:50% 0%">
+<section class="page-hero page-hero-cover page-hero-fit-m nashville-desi-hero desi-skyline-hero-hub" style="--hero-bg:url(/media/heroes/nashville-desi-skyline-960.webp);--hero-ar:1.7778;--hero-pos:50% 0%">
 <picture>
 <source type="image/webp" srcset="/media/heroes/nashville-desi-skyline-640.webp 640w, /media/heroes/nashville-desi-skyline-960.webp 960w, /media/heroes/nashville-desi-skyline-1280.webp 1280w" sizes="100vw">
 <img class="page-hero-bg" src="/media/heroes/nashville-desi-skyline-1280.jpg" srcset="/media/heroes/nashville-desi-skyline-640.jpg 640w, /media/heroes/nashville-desi-skyline-960.jpg 960w, /media/heroes/nashville-desi-skyline-1280.jpg 1280w" sizes="100vw" alt="Indian maximalist illustration of the Nashville skyline and Pedestrian Bridge with Desi Sound Guys logo" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
