@@ -12,18 +12,37 @@
   <meta property="og:url" content="https://desisoundguys.com/desi-wedding-dj-atlanta/">
   <meta property="og:title" content="Indian &amp; Desi Wedding DJ in Atlanta, GA | Desi Sound Guys">
   <meta property="og:description" content="Indian &amp; Desi wedding DJ in Atlanta, GA. Desi Sound Guys has played a Bollywood DJ Night at Dhoom Emory, an Atlanta sangeet and Georgia events. We travel from Birmingham.">
-  <meta property="og:image" content="https://i.ytimg.com/vi/OSEHj91LtCM/maxresdefault.jpg">
-  <meta property="og:image:alt" content="Bollywood DJ Night with Dhoom Emory at Emory University in Atlanta">
+  <meta property="og:image" content="https://desisoundguys.com/media/heroes/atlanta-desi-skyline-og-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Indian maximalist illustration of the Atlanta skyline framed by a Desi arch with peacocks and the Desi Sound Guys logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Indian &amp; Desi Wedding DJ in Atlanta, GA | Desi Sound Guys">
   <meta name="twitter:description" content="Indian &amp; Desi wedding DJ in Atlanta, GA. Desi Sound Guys has played a Bollywood DJ Night at Dhoom Emory, an Atlanta sangeet and Georgia events. We travel from Birmingham.">
-  <meta name="twitter:image" content="https://i.ytimg.com/vi/OSEHj91LtCM/maxresdefault.jpg">
+  <meta name="twitter:image" content="https://desisoundguys.com/media/heroes/atlanta-desi-skyline-og-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Indian maximalist illustration of the Atlanta skyline framed by a Desi arch with peacocks and the Desi Sound Guys logo">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/media/heroes/atlanta-desi-skyline-640.webp 640w, /media/heroes/atlanta-desi-skyline-960.webp 960w, /media/heroes/atlanta-desi-skyline-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Atlanta Desi skyline hero: keep the DSG logo + atlanta lockup clear of the heading at every width */
+    .atlanta-desi-hero .page-hero-bg{object-position:50% 0}
+    /* Laptop/desktop: give the hero extra height below the full 16:9 art and let the text sit under the lockup */
+    @media (min-width:1280px){
+      .atlanta-desi-hero.page-hero{min-height:calc(56.25vw + 10.5rem)}
+      .atlanta-desi-hero .page-hero-bg{inset:0 0 auto 0;height:auto;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+    }
+    @media (min-width:700px) and (max-width:1279px){
+      .atlanta-desi-hero.page-hero.page-hero-cover{min-height:0}
+      .atlanta-desi-hero::before{content:"";position:absolute;inset:-24px;background:var(--hero-bg) center/cover no-repeat;filter:blur(22px) brightness(.45)}
+      .atlanta-desi-hero .page-hero-bg{inset:0 0 auto 0;height:auto;aspect-ratio:var(--hero-ar,1.7778);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+      .atlanta-desi-hero .wrap{padding-top:calc(100vw / var(--hero-ar,1.7778) + 1rem)}
+    }
+  </style>
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
 {
@@ -34,7 +53,7 @@
       "@id": "https://desisoundguys.com/#business",
       "name": "Desi Sound Guys",
       "url": "https://desisoundguys.com/",
-      "image": "https://desisoundguys.com/media/og.png",
+      "image": "https://desisoundguys.com/media/heroes/atlanta-desi-skyline-og-1200x630.jpg",
       "logo": "https://desisoundguys.com/apple-touch-icon.png",
       "telephone": "+1-206-388-8696",
       "email": "desisoundguys@gmail.com",
@@ -196,13 +215,16 @@
   </header>
 
 <main id="content">
-    <section class="page-hero">
-      <img class="page-hero-bg" src="https://i.ytimg.com/vi/OSEHj91LtCM/maxresdefault.jpg" alt="Bollywood DJ Night with Dhoom Emory at Emory University in Atlanta" width="1600" height="900" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+    <section class="page-hero page-hero-cover page-hero-fit-m atlanta-desi-hero" style="--hero-bg:url(/media/heroes/atlanta-desi-skyline-960.webp);--hero-ar:1.7778;--hero-pos:50% 0%">
+      <picture>
+      <source type="image/webp" srcset="/media/heroes/atlanta-desi-skyline-640.webp 640w, /media/heroes/atlanta-desi-skyline-960.webp 960w, /media/heroes/atlanta-desi-skyline-1280.webp 1280w" sizes="100vw">
+      <img class="page-hero-bg" src="/media/heroes/atlanta-desi-skyline-1280.jpg" srcset="/media/heroes/atlanta-desi-skyline-640.jpg 640w, /media/heroes/atlanta-desi-skyline-960.jpg 960w, /media/heroes/atlanta-desi-skyline-1280.jpg 1280w" sizes="100vw" alt="Indian maximalist illustration of the Atlanta skyline framed by a Desi arch with peacocks and the Desi Sound Guys logo" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
+      </picture>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="wrap reveal">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/service-areas/">Service areas</a></li><li><span aria-current="page">Atlanta, GA</span></li></ol></nav>
         <p class="page-kicker">Campus nights. Banquet halls. Atlanta already on the recap reel.</p>
-        <h1>Indian &amp; Desi Wedding DJ in Atlanta, GA</h1>
+        <h1 class="page-h1-wide page-h1-wider">Indian &amp; Desi Wedding DJ in Atlanta, GA</h1>
         <p class="page-lede">A Bollywood DJ Night at Emory. A sangeet in Atlanta. Georgia halls that already know our setup. If your date is in Atlanta, you’re booking a crew that’s already been in the room.</p>
                 <p class="page-actions">
           <a class="btn btn-primary" href="/#book">Book DSG</a>
