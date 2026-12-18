@@ -12,12 +12,15 @@
   <meta property="og:url" content="https://desisoundguys.com/desi-wedding-dj-florida/">
   <meta property="og:title" content="Indian DJ &amp; Desi DJ in Florida | Desi Sound Guys">
   <meta property="og:description" content="Indian DJ and Desi DJ for Florida weddings: Pensacola, Destin, 30A, Panama City Beach, Tallahassee, Jacksonville, Gainesville, Orlando and Tampa. Book a consult.">
-  <meta property="og:image" content="https://desisoundguys.com/media/og.png">
-  <meta property="og:image:alt" content="Desi Sound Guys wedding production">
+  <meta property="og:image" content="https://desisoundguys.com/media/heroes/florida-desi-wedding-og-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bride in a navy and gold lehenga with her bridesmaids blowing kisses at the camera">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Indian DJ &amp; Desi DJ in Florida | Desi Sound Guys">
   <meta name="twitter:description" content="Indian DJ and Desi DJ for Florida weddings: Pensacola, Destin, 30A, Panama City Beach, Tallahassee, Jacksonville, Gainesville, Orlando and Tampa. Book a consult.">
-  <meta name="twitter:image" content="https://desisoundguys.com/media/og.png">
+  <meta name="twitter:image" content="https://desisoundguys.com/media/heroes/florida-desi-wedding-og-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Bride in a navy and gold lehenga with her bridesmaids blowing kisses at the camera">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,7 +222,27 @@
   ]
 }
   </script>
-</head>
+<style>
+    /* fl-kisses-hero: whole group in frame, faces bright; gradient only behind the text */
+    .fl-kisses-hero .page-hero-overlay { background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0) 42%, rgba(10,10,10,0.5) 72%, rgba(10,10,10,0.88) 100%); }
+    @media (min-width: 700px) {
+      .fl-kisses-hero.page-hero { min-height: 0; }
+      .fl-kisses-hero::before { content: ""; position: absolute; inset: -24px; background: var(--hero-bg) center / cover no-repeat; filter: blur(22px) brightness(0.45); }
+      .fl-kisses-hero .page-hero-bg { inset: 0 0 auto 0; left: 50%; transform: translateX(-50%); width: auto; max-width: 100%; height: min(calc(100vw / var(--hero-ar)), var(--hero-max-h, 44rem)); aspect-ratio: var(--hero-ar); object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 86%, transparent 100%); }
+      .fl-kisses-hero.page-hero { display: block; background: #0a0a0a; }
+      .fl-kisses-hero::before { display: none; }
+      .fl-kisses-hero .page-hero-overlay { display: none; }
+      .fl-kisses-hero .page-hero-bg { left: max(1rem, calc((100vw - var(--max)) / 2)); transform: none; height: auto; width: calc(min(100vw - 2rem, var(--max)) * 0.5); max-width: none; -webkit-mask-image: none; mask-image: none; border-radius: 2px; }
+      .fl-kisses-hero .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; padding: 0; min-height: calc(52% * 1); }
+      .fl-kisses-hero .wrap > * { margin-left: calc(50% + 2.5rem); }
+      .fl-kisses-hero .wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      .fl-kisses-hero .page-hero-bg { top: 2.5rem; }
+      .fl-kisses-hero.page-hero { padding-bottom: 0; }
+      .fl-kisses-hero h1 { font-size: clamp(3.2rem, 5.6vw, 5rem); }
+    }
+    @media (max-width: 699px) { .fl-kisses-hero .page-hero-overlay { background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0) 50%, rgba(10,10,10,0.9) 72%, #0a0a0a 100%); } }
+  </style>
+  </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
@@ -242,8 +265,8 @@
   </header>
 
 <main id="content">
-    <section class="page-hero">
-      <img class="page-hero-bg" src="/media/videos/hero.jpg" alt="Desi Sound Guys wedding production" width="1600" height="900">
+    <section class="page-hero page-hero-cover page-hero-fit-m fl-kisses-hero" style="--hero-bg:url(/media/heroes/florida-desi-wedding-960.webp);--hero-ar:1.7876;--hero-pos:50% 50%">
+      <picture><source type="image/webp" srcset="/media/heroes/florida-desi-wedding-640.webp 640w, /media/heroes/florida-desi-wedding-960.webp 960w, /media/heroes/florida-desi-wedding-1280.webp 1280w" sizes="100vw"><img class="page-hero-bg" src="/media/heroes/florida-desi-wedding-1280.jpg" srcset="/media/heroes/florida-desi-wedding-640.jpg 640w, /media/heroes/florida-desi-wedding-960.jpg 960w, /media/heroes/florida-desi-wedding-1280.jpg 1280w" sizes="100vw" alt="Bride in a navy and gold lehenga with her bridesmaids blowing kisses at the camera" width="1280" height="716" loading="eager" fetchpriority="high" decoding="async"></picture>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="wrap reveal">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/service-areas/">Service areas</a></li><li><span aria-current="page">Florida</span></li></ol></nav>
