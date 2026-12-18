@@ -1,23 +1,32 @@
 # Photos for the Desi Sound Guys site
 
-Drop files in this folder. The gallery and lightbox look for these names and will use them automatically once they are here. Do not add stock photos.
+Drop files in this folder. Do not add stock photos.
 
-## Expected files
+## Gallery (10 locked landscape photos)
 
-- `pic-1.jpg` through `pic-10.jpg`
-- `.webp` is also fine (`pic-1.webp` through `pic-10.webp`). If both exist, the site prefers `.webp`.
+These files power the homepage `#gallery` section and `/gallery/`. Every photo is landscape.
 
-## Where they appear
+- `chandelier-wedding-party.webp`
+- `gold-peacock-stage-family.webp`
+- `petal-aisle-celebration.webp`
+- `outdoor-co2-baraat-crowd.webp`
+- `led-dance-floor-stage.jpg`
+- `dj-booth-led-visuals.webp`
+- `outdoor-dj-portrait.webp`
+- `purple-ballroom-wedding-party-lineup.webp`
+- `purple-ballroom-wedding-party-celebration.webp`
+- `floral-arch-stage-couple.webp`
 
-All ten slots are in the Gallery grid. Click a photo to open the lightbox.
+Click a photo to open the lightbox.
 
 ## Recommended format
 
 - JPEG or WebP
 - About 1600px on the long edge
+- Landscape only for the gallery
 - SRGB, reasonably compressed so the page stays fast
 
-## Extra photos (not shown yet)
+## Extra photos (not shown in the gallery)
 
 - `cold-sparks-outdoor-1.jpg`: used for the Cold sparks effect tile and panel.
 - `cold-sparks-outdoor-2.jpg`: second outdoor cold sparks shot, kept for later.

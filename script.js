@@ -246,17 +246,24 @@
     if (reduceClips.addEventListener) reduceClips.addEventListener("change", sync);
   });
 
-  // Photos + lightbox
-  // Gallery stays hidden (and unprobed) until real photos are added and the section is un-hidden
-  const shots = Array.from(document.querySelectorAll("#gallery:not([hidden]) .shot[data-photo]"));
+  // Photos + lightbox. Gallery tiles ship with real src values so every photo
+  // is visible without waiting on IntersectionObserver, lazy-load, or a HEAD probe.
+  const shots = Array.from(document.querySelectorAll(".gallery-grid .shot"));
   const lightbox = document.querySelector("#lightbox");
   const lbImg = lightbox ? lightbox.querySelector("img") : null;
   const lbCap = lightbox ? lightbox.querySelector(".lightbox-cap") : null;
   let lbIndex = 0;
 
   shots.forEach((shot) => {
-    const base = shot.getAttribute("data-photo");
     const img = shot.querySelector("img");
+    if (img && img.getAttribute("src")) {
+      img.hidden = false;
+      img.loading = "eager";
+      shot.classList.add("has-photo");
+      return;
+    }
+    const base = shot.getAttribute("data-photo");
+    if (!base) return;
     firstExisting([base + ".webp", base + ".jpg", base + ".jpeg"]).then((url) => {
       if (!url || !img) return;
       img.src = url;
