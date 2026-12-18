@@ -1796,6 +1796,10 @@ html.js #reviews .review-dot.is-on::before {
   html.js #reviews .review-dot::before { transition: none; }
 }
 
+/* Party heroes: a wide cover crop should take floor and ceiling, not faces or raised hands.
+   --hero-focus is the desktop position; phones use --hero-pos inside .page-hero-fit-m. */
+.page-hero-focus .page-hero-bg { object-position: var(--hero-focus, center 28%); }
+
 /* Baraat sound hero: bright daytime photo, so dim it a little under the existing overlay to keep the white text readable */
 .page-hero-photo .page-hero-bg { filter: brightness(0.7); }
 
@@ -2133,6 +2137,29 @@ html.js #reviews .review-dot.is-on::before {
 }
 .feature-clip-kicker { display: inline-block; background: var(--red); color: #fff; padding: 0.12em 0.55em; border-radius: 2px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; font-size: var(--label); line-height: 1.5; }
 .feature-clip + .yt-grid { margin-top: 1.5rem; }
+
+/* Event stills: each photo keeps its own ratio. Portrait uses contain so a couple's heads are not cover-cropped. */
+.event-stills { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.event-stills figure { margin: 0; background: #111; }
+.event-stills img { display: block; width: 100%; height: auto; background: #111; }
+@media (min-width: 800px) {
+  .event-stills-2 { grid-template-columns: 1fr 1fr; align-items: start; }
+  .event-stills-3 { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 1000px) {
+  .event-stills-3 { grid-template-columns: 1.08fr 1.08fr 0.7fr; align-items: start; }
+}
+.event-stills figure.is-portrait { background: #0a0a0a; }
+.event-stills figure.is-portrait img { object-fit: contain; object-position: center top; background: #0a0a0a; }
+
+/* Homepage vibe still: 16:9 cover biased up so the chandelier and the party stay in frame. */
+.vibe-still { margin: 2.25rem 0 0; }
+.vibe-still a { display: block; }
+.vibe-still img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center 34%; background: #111;
+}
+.vibe-still figcaption { margin: 0.75rem 0 0; color: rgba(255, 255, 255, 0.86); }
 @media (max-width: 699px) {
   .feature-clip-frame { border-radius: 12px; }
 }
