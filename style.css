@@ -2151,15 +2151,6 @@ html.js #reviews .review-dot.is-on::before {
 }
 .event-stills figure.is-portrait { background: #0a0a0a; }
 .event-stills figure.is-portrait img { object-fit: contain; object-position: center top; background: #0a0a0a; }
-
-/* Homepage vibe still: 16:9 cover biased up so the chandelier and the party stay in frame. */
-.vibe-still { margin: 2.25rem 0 0; }
-.vibe-still a { display: block; }
-.vibe-still img {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  object-fit: cover; object-position: center 34%; background: #111;
-}
-.vibe-still figcaption { margin: 0.75rem 0 0; color: rgba(255, 255, 255, 0.86); }
 @media (max-width: 699px) {
   .feature-clip-frame { border-radius: 12px; }
 }
