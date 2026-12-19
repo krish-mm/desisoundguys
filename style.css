@@ -2191,6 +2191,21 @@ html.js #reviews .review-dot.is-on::before {
 /* Nav link #gallery: keep the Gallery heading clear of the sticky header */
 #gallery { scroll-margin-top: calc(var(--header) + 0.5rem); }
 
+/* Gallery refresh: subtitle uses the same .h2-sub line as Services and Effects.
+   Homepage #gallery is tightened so the heading, subtitle, 2 photos and View all fit in a laptop screen after clicking Gallery. */
+#gallery.gallery { padding: 3rem 0 2.5rem; }
+#gallery.gallery .gallery-grid { margin-top: 1.5rem; }
+#gallery.gallery .gallery-more { margin-top: 1.25rem; }
+@media (max-width: 799px) {
+  #gallery.gallery { padding: 2.5rem 0 2.25rem; }
+  #gallery.gallery .gallery-grid { margin-top: 1.25rem; }
+}
+/* /gallery/: pull the hero subtitle up under the big GALLERY title, and start the photo grid closer to the hero */
+.gallery-page .page-hero h1 { margin-bottom: 0; }
+.gallery-page .page-hero .page-lede { margin-top: 0.5rem; }
+.gallery-page #gallery.page-section { padding-top: 2.5rem; }
+.gallery-page #gallery .gallery-grid { margin-top: 0; }
+
 /* Layout check fixes: on phones, page hero and blog post columns get slightly narrower side gutters (16px instead of 20px) and page hero
    headings may use 4px of that gutter on each side, so long place names like MURFREESBORO fit.
    Heading size, letter-spacing and line breaks are unchanged. */
