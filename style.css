@@ -2188,6 +2188,9 @@ html.js #reviews .review-dot.is-on::before {
 /* Deep links /#fx-<effect>: keep the Effects decoded heading clear of the sticky header */
 #effects { scroll-margin-top: calc(var(--header) + 0.5rem); }
 
+/* Nav link #gallery: keep the Gallery heading clear of the sticky header */
+#gallery { scroll-margin-top: calc(var(--header) + 0.5rem); }
+
 /* Layout check fixes: on phones, page hero and blog post columns get slightly narrower side gutters (16px instead of 20px) and page hero
    headings may use 4px of that gutter on each side, so long place names like MURFREESBORO fit.
    Heading size, letter-spacing and line breaks are unchanged. */
