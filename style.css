@@ -523,7 +523,7 @@ code {
   color: var(--ink);
 }
 
-/* Gallery — 12 locked landscape photos. Tiles stay fully visible; no reveal fade. */
+/* Gallery: Pranav and Tara landscape group photos (6 on the homepage, 8 on /gallery/). Tiles stay fully visible; no reveal fade. */
 .gallery-kicker {
   font-size: var(--label);
   letter-spacing: var(--track-label);

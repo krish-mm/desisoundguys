@@ -2,22 +2,22 @@
 
 Drop files in this folder. Do not add stock photos.
 
-## Gallery (12 locked landscape photos)
+## Gallery (Pranav and Tara, 8 unique landscape group photos, all WebP)
 
-These files power the homepage `#gallery` section and `/gallery/`. Every photo is landscape.
+`/gallery/` shows these 8 photos. The homepage `#gallery` section shows 6 of them, and its "View all 8 photos" button links to `/gallery/`. Every photo is a landscape group shot from Pranav and Tara's wedding, saved as 1600px-wide WebP.
 
-- `chandelier-wedding-party.webp`
-- `gold-peacock-stage-family.webp`
-- `areb-jamie-first-dance-clouds.webp` (JPEG fallback: `areb-jamie-first-dance-clouds.jpg`)
-- `areb-jamie-spark-sendoff.webp` (JPEG fallback: `areb-jamie-spark-sendoff.jpg`)
-- `petal-aisle-celebration.webp`
-- `outdoor-co2-baraat-crowd.webp`
-- `led-dance-floor-stage.jpg`
-- `dj-booth-led-visuals.webp`
-- `outdoor-dj-portrait.webp`
-- `purple-ballroom-wedding-party-lineup.webp`
-- `purple-ballroom-wedding-party-celebration.webp`
-- `floral-arch-stage-couple.webp`
+- `pt-sangeet-dance-floor.webp`: Day 1 sangeet dance floor (homepage + `/gallery/`)
+- `pt-sangeet-celebration.webp`: Day 1 sangeet celebration with family (`/gallery/`)
+- `pt-petal-celebration.webp`: couple walking the petal aisle as guests cheer (homepage + `/gallery/`)
+- `pt-co2-baraat-crowd.webp`: outdoor baraat with CO2 cannons and the crowd (homepage + `/gallery/`)
+- `pt-reception-cheering-crowd.webp`: reception guests cheering on the dance floor (homepage + `/gallery/`)
+- `pt-reception-dancing-507.webp`: guests dancing at the reception (homepage + `/gallery/`)
+- `pt-reception-dancing-211.webp`: packed reception dance floor (`/gallery/`)
+- `pt-wedding-party-group.webp`: wedding party group under hanging globe lights (homepage + `/gallery/`)
+
+`/gallery/` uses `pt-gold-peacock-family.webp` as its hero image, so it is not repeated in the grid.
+
+Earlier gallery files from other events stay in this folder but are no longer referenced by the gallery.
 
 Click a photo to open the lightbox.
 
