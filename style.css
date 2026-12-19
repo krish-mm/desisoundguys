@@ -523,7 +523,7 @@ code {
   color: var(--ink);
 }
 
-/* Gallery — 10 locked landscape photos. Tiles stay fully visible; no reveal fade. */
+/* Gallery — 12 locked landscape photos. Tiles stay fully visible; no reveal fade. */
 .gallery-kicker {
   font-size: var(--label);
   letter-spacing: var(--track-label);

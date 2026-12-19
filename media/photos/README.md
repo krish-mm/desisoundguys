@@ -2,12 +2,14 @@
 
 Drop files in this folder. Do not add stock photos.
 
-## Gallery (10 locked landscape photos)
+## Gallery (12 locked landscape photos)
 
 These files power the homepage `#gallery` section and `/gallery/`. Every photo is landscape.
 
 - `chandelier-wedding-party.webp`
 - `gold-peacock-stage-family.webp`
+- `areb-jamie-first-dance-clouds.webp` (JPEG fallback: `areb-jamie-first-dance-clouds.jpg`)
+- `areb-jamie-spark-sendoff.webp` (JPEG fallback: `areb-jamie-spark-sendoff.jpg`)
 - `petal-aisle-celebration.webp`
 - `outdoor-co2-baraat-crowd.webp`
 - `led-dance-floor-stage.jpg`
