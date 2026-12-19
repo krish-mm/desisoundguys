@@ -610,6 +610,7 @@ code {
   object-fit: contain;
 }
 .lightbox-cap { color: var(--muted); font-size: var(--label); margin: 0; }
+.lightbox-cap:empty { display: none; }
 .lightbox-close {
   grid-column: 1 / -1;
   grid-row: 1;
