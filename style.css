@@ -523,7 +523,7 @@ code {
   color: var(--ink);
 }
 
-/* Gallery: Pranav and Tara landscape group photos (6 on the homepage, 8 on /gallery/). Tiles stay fully visible; no reveal fade. */
+/* Gallery: Pranav and Tara landscape group photos (6 on the homepage, 9 on /gallery/). Tiles stay fully visible; no reveal fade. */
 .gallery-kicker {
   font-size: var(--label);
   letter-spacing: var(--track-label);
@@ -1613,6 +1613,10 @@ button.yt-card .yt-kicker::after { content: none; }
 }
 .page-section .gallery-grid {
   margin-top: 1.5rem;
+}
+/* /gallery/: 9 tiles in a 3 x 3 grid on wider screens, 1 column on phones. Homepage grid unchanged. */
+@media (min-width: 700px) {
+  .gallery-page .gallery-grid { grid-template-columns: repeat(3, 1fr); }
 }
 .page-section .shot figcaption {
   display: flex;
