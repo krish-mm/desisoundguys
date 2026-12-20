@@ -2413,3 +2413,13 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
   html.js #gallery .gallery-arrow,
   html.js #gallery .gallery-dot::before { transition: none; }
 }
+
+/* Homepage: pricing note folded into the red "You name the date" band */
+#call .cta-note {
+  max-width: 36rem; margin: -0.6rem auto 1.75rem; color: #fff;
+  font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty;
+}
+#call .cta-note strong { font-weight: 600; }
+@media (max-width: 799px) {
+  #call .cta-note { margin: -0.4rem auto 1.5rem; font-size: 1rem; }
+}
