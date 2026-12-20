@@ -640,6 +640,46 @@
   ]
 }
   </script>
+
+<style>
+/* mockup-only additions */
+.areas-map svg { display: block; width: 100%; height: auto; }
+/* Option A */
+.areas-groups { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.8rem 2.5rem; margin: 0 0 1rem; }
+.areas-group-states { grid-column: 1 / -1; }
+.areas-label { display: block; margin: 0 0 0.3rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+.areas-group-cities { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.04em; line-height: 1; }
+.areas-group-cities a { color: #fff; text-decoration: none; }
+.areas-group-cities a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.areas-codes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.areas-codes a { color: #fff; text-decoration: none; }
+.areas-codes a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.areas-codes li.is-covered a { font-size: 0.7rem; color: rgba(255,255,255,0.88); }
+/* Option B */
+.areas-hubs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; margin: 0 0 0.55rem; font-family: var(--display); font-size: clamp(2.2rem, 3.4vw, 2.9rem); letter-spacing: 0.04em; line-height: 1; }
+.areas-hubs a { color: #fff; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.55); }
+.areas-hubs .areas-amp { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 0.8em; color: rgba(255,255,255,0.85); }
+.areas-plus { margin: 0 0 1.15rem; font-size: 0.95rem; line-height: 1.45; color: rgba(255,255,255,0.92); }
+.areas-plus a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.5); text-underline-offset: 0.2em; }
+/* Option C */
+.areas-band .areas-cta { margin-top: 0.2rem; }
+.areas-more { margin: 0.9rem 0 0; }
+.areas-more summary { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; list-style: none; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+.areas-more summary::-webkit-details-marker { display: none; }
+.areas-more summary::after { content: "+"; font-size: 0.95rem; line-height: 1; }
+.areas-more[open] summary::after { content: "\2212"; }
+.areas-more-body { margin-top: 0.8rem; display: grid; gap: 0.7rem; }
+.areas-more .areas-group-cities { font-size: 1.35rem; }
+@media (max-width: 799px) {
+  .areas-groups { grid-template-columns: 1fr; gap: 0.8rem; margin-bottom: 1.1rem; }
+  .areas-band:has(.areas-groups) { padding: 2.1rem 0; }
+  .areas-band:has(.areas-groups) .areas-inner { gap: 1.25rem; }
+  .areas-inner:has(.areas-more) .areas-copy { display: contents; }
+  .areas-inner:has(.areas-more) .areas-map { order: 2; }
+  .areas-inner:has(.areas-more) .areas-more { order: 3; margin-top: -0.4rem; }
+  .areas-plus { font-size: 0.84rem; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#home">Skip to content</a>
@@ -1037,25 +1077,25 @@
         <div class="areas-copy">
           <h2>Your city next.<br>We pull up everywhere.</h2>
           <p class="areas-sub">Everywhere you look.</p>
-          <p class="areas-cities">
-            <a href="/nashville/">Nashville</a> <span aria-hidden="true">&middot;</span>
-            <a href="/birmingham/">Birmingham</a> <span aria-hidden="true">&middot;</span>
-            <a href="/desi-wedding-dj-new-orleans/">New Orleans</a> <span aria-hidden="true">&middot;</span>
-            <a href="/desi-wedding-dj-mobile/">Mobile</a>
-          </p>
-          <ul class="areas-states" aria-label="Southeast states served: 7 priority states plus Mississippi and South Carolina">
-            <li class="is-priority"><a href="/desi-wedding-dj-alabama/" aria-label="Alabama (priority state)">Alabama</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-tennessee/" aria-label="Tennessee (priority state)">Tennessee</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-florida/" aria-label="Florida (priority state)">Florida</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-georgia/" aria-label="Georgia (priority state)">Georgia</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-north-carolina/" aria-label="North Carolina (priority state)">North Carolina</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-kentucky/" aria-label="Kentucky (priority state)">Kentucky</a></li>
-            <li class="is-priority"><a href="/desi-wedding-dj-new-orleans/" aria-label="Louisiana (priority state)">Louisiana</a></li>
-            <li class="areas-states-break" aria-hidden="true"></li>
-            <li><a href="/desi-wedding-dj-jackson/">Mississippi</a></li>
-            <li><a href="/desi-wedding-dj-south-carolina/">South Carolina</a></li>
-          </ul>
+          
           <p class="areas-cta"><a class="btn btn-outline" href="/service-areas/">See all cities</a></p>
+        <details class="areas-more">
+            <summary>Browse all 9 states</summary>
+            <div class="areas-more-body">
+              <p class="areas-group-cities"><a href="/birmingham/">Birmingham</a><a href="/nashville/">Nashville</a><a href="/desi-wedding-dj-new-orleans/">New Orleans</a><a href="/desi-wedding-dj-mobile/">Mobile</a></p>
+              <ul class="areas-codes" aria-label="Southeast states served">
+                <li><a href="/desi-wedding-dj-alabama/" aria-label="Alabama">Alabama</a></li>
+                <li><a href="/desi-wedding-dj-tennessee/" aria-label="Tennessee">Tennessee</a></li>
+                <li><a href="/desi-wedding-dj-florida/" aria-label="Florida">Florida</a></li>
+                <li><a href="/desi-wedding-dj-georgia/" aria-label="Georgia">Georgia</a></li>
+                <li><a href="/desi-wedding-dj-north-carolina/" aria-label="North Carolina">North Carolina</a></li>
+                <li><a href="/desi-wedding-dj-kentucky/" aria-label="Kentucky">Kentucky</a></li>
+                <li><a href="/desi-wedding-dj-new-orleans/" aria-label="Louisiana">Louisiana</a></li>
+                <li class="is-covered"><a href="/desi-wedding-dj-jackson/">Mississippi</a></li>
+                <li class="is-covered"><a href="/desi-wedding-dj-south-carolina/">South Carolina</a></li>
+              </ul>
+            </div>
+          </details>
         </div>
         <figure class="areas-map">
     <svg xmlns="http://www.w3.org/2000/svg" width="920" height="432" viewBox="0 0 920 432">
