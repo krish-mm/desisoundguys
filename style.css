@@ -2300,3 +2300,33 @@ a.for-djs-link:hover { background: #fff; color: var(--red); }
   #call .cta-btns { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
   #call .cta-btns .btn { justify-content: center; text-align: center; }
 }
+
+
+/* Where We Play: compact red service-area band between #effects and #gallery */
+.areas-band { padding: 1.65rem 0; }
+.areas-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.25rem; align-items: center; }
+.areas-copy h2 { margin: 0 0 0.55rem; font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+.areas-sub { margin: 0 0 0.8rem; font-weight: 600; font-size: clamp(0.95rem, 1.6vw, 1.15rem); letter-spacing: 0.04em; }
+.areas-cities { margin: 0 0 0.45rem; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.04em; line-height: 1; }
+.areas-cities span { color: rgba(255, 255, 255, 0.7); }
+.areas-states { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; white-space: nowrap; gap: 0.3rem 0.4rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.areas-states li + li::before { content: "\00b7"; margin-right: 0.4rem; color: rgba(255, 255, 255, 0.7); }
+.areas-states a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.45); }
+.areas-states a:hover { border-bottom-color: #fff; }
+.areas-cta { margin: 0; }
+.areas-band .btn-outline { border-color: #fff; border-width: 2px; color: #fff; background: transparent; font-size: 0.9375rem; padding: 0.8rem 1.5rem; }
+.areas-band .btn-outline:hover { background: #fff; color: #0a0a0a; }
+.areas-map { margin: 0; background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.28); line-height: 0; }
+.areas-map img { display: block; width: 100%; height: auto; }
+.areas-note { margin: 0.55rem 0 0; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); line-height: 1.3; text-align: center; }
+.areas-states .areas-states-break { flex-basis: 100%; height: 0; margin: 0; padding: 0; }
+.areas-states .areas-states-break::before, .areas-states .areas-states-break + li::before { content: none; margin: 0; }
+/* Priority vs covered states: priority states keep the bright underline, covered states sit quieter */
+.areas-states li.is-priority a { border-bottom-color: #fff; font-weight: 600; }
+/* Mississippi + South Carolina: bold like the priority states, but smaller */
+.areas-states li:not(.is-priority):not(.areas-states-break) a { font-weight: 600; font-size: 0.64rem; color: rgba(255, 255, 255, 0.92); border-bottom-color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 799px) {
+  .areas-band { padding: 2.5rem 0; }
+  .areas-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .areas-states { flex-wrap: wrap; white-space: normal; row-gap: 0.3rem; }
+}
