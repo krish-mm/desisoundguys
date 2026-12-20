@@ -1138,7 +1138,8 @@
     <section id="gallery" class="gallery">
       <div class="wrap">
         <h2>Gallery<span class="h2-sub">Precious memories from our recent work</span></h2>
-        <div class="gallery-grid">
+        <div class="gallery-slider">
+        <div class="gallery-grid" role="region" aria-roledescription="carousel" aria-label="Recent work photos">
           <figure class="shot has-photo" data-index="0">
             <button type="button" class="shot-open" aria-label="Open photo: Petal celebration">
               <img src="/media/photos/pt-petal-celebration.webp" alt="Pranav and Tara walking hand in hand down a petal-covered aisle as guests cheer and toss rose petals" width="1600" height="959" decoding="async">
@@ -1159,6 +1160,16 @@
               <img src="/media/photos/gallery/new-led-peacock-stage-family.webp" alt="Couple and family seated and standing in front of a glowing LED peacock stage with purple drapes" width="1600" height="1067" decoding="async">
             </button>
           </figure>
+        </div>
+        <div class="gallery-slider-nav">
+          <button type="button" class="gallery-arrow gallery-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15.5 5.5L9 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="gallery-dots" role="tablist" aria-label="Choose a photo"></div>
+          <button type="button" class="gallery-arrow gallery-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.5 5.5L15 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
         </div>
         <p class="gallery-more">
           <a class="btn btn-outline" href="/gallery/">View all</a>

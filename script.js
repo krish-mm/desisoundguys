@@ -915,3 +915,181 @@ document.querySelectorAll(".svc-grid, .fx-grid, .steps, .review-grid, .reviews-g
     if (window.dsgPlay) window.dsgPlay(v, function () { return true; });
   });
 })();
+
+// Homepage #gallery: horizontal scroll-snap slider, auto-advances every 2s (mockup)
+(function () {
+  var slider = document.querySelector("#gallery .gallery-slider");
+  if (!slider) return;
+  var track = slider.querySelector(".gallery-grid");
+  var shots = Array.prototype.slice.call(track.querySelectorAll(":scope > .shot"));
+  var dotsWrap = slider.querySelector(".gallery-dots");
+  var prevBtn = slider.querySelector(".gallery-prev");
+  var nextBtn = slider.querySelector(".gallery-next");
+  var n = shots.length;
+  if (n < 2) return;
+
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var DWELL_MS = 2000;
+  var RESUME_MS = 2500;
+  var lightbox = document.querySelector("#lightbox");
+
+  // Seamless loop: clone of the last photo before slide 1, clone of the first after slide n.
+  function makeClone(shot) {
+    var c = shot.cloneNode(true);
+    c.classList.remove("shot", "has-photo");
+    c.classList.add("gallery-clone");
+    c.removeAttribute("data-index");
+    c.setAttribute("aria-hidden", "true");
+    var b = c.querySelector("button");
+    if (b) { b.removeAttribute("aria-label"); b.tabIndex = -1; b.disabled = true; }
+    var img = c.querySelector("img");
+    if (img) { img.loading = "eager"; img.alt = ""; }
+    return c;
+  }
+  var headClone = makeClone(shots[n - 1]);
+  var tailClone = makeClone(shots[0]);
+  track.insertBefore(headClone, shots[0]);
+  track.appendChild(tailClone);
+
+  shots.forEach(function (s, idx) {
+    if (!s.id) s.id = "gallery-slide-" + (idx + 1);
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (idx + 1) + " of " + n);
+    var img = s.querySelector("img");
+    if (img) img.loading = "eager";
+  });
+
+  var dots = [];
+  if (dotsWrap) {
+    shots.forEach(function (s, idx) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "gallery-dot";
+      d.setAttribute("role", "tab");
+      d.setAttribute("aria-label", "Photo " + (idx + 1) + " of " + n);
+      d.setAttribute("aria-controls", s.id);
+      d.addEventListener("click", function () { goReal(idx); userActed(); });
+      dotsWrap.appendChild(d);
+      dots.push(d);
+    });
+  }
+
+  // pos = index among track children (0 = head clone, 1..n = real slides, n+1 = tail clone)
+  var pos = 1;
+  function slideW() { return track.clientWidth; }
+  function jumpTo(p) {
+    pos = p;
+    var prev = track.style.scrollBehavior;
+    track.style.scrollBehavior = "auto";
+    track.style.scrollSnapType = "none";
+    track.scrollLeft = p * slideW();
+    track.style.scrollSnapType = "";
+    track.style.scrollBehavior = prev;
+  }
+  function scrollToPos(p, smooth) {
+    pos = p;
+    track.scrollTo({ left: p * slideW(), behavior: smooth && !reduceMQ.matches ? "smooth" : "auto" });
+  }
+  function realIndex() {
+    if (pos <= 0) return n - 1;
+    if (pos >= n + 1) return 0;
+    return pos - 1;
+  }
+  function paint() {
+    var r = realIndex();
+    dots.forEach(function (d, idx) {
+      var on = idx === r;
+      d.classList.toggle("is-on", on);
+      d.setAttribute("aria-selected", on ? "true" : "false");
+      d.tabIndex = on ? 0 : -1;
+    });
+    slider.setAttribute("data-active", String(r));
+  }
+  function settle() {
+    // After any scroll ends, snap the bookkeeping to the nearest slide and unwrap clones.
+    var p = Math.round(track.scrollLeft / slideW());
+    pos = p;
+    if (p <= 0) jumpTo(n);
+    else if (p >= n + 1) jumpTo(1);
+    paint();
+  }
+  var settleTimer = null;
+  function scheduleSettle() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 140);
+  }
+  if ("onscrollend" in track) track.addEventListener("scrollend", function () { clearTimeout(settleTimer); settle(); });
+  track.addEventListener("scroll", scheduleSettle, { passive: true });
+
+  function next() { scrollToPos(Math.min(pos + 1, n + 1), true); paintNext(pos); }
+  function prev() { scrollToPos(Math.max(pos - 1, 0), true); }
+  function paintNext() {}
+  function goReal(idx) {
+    // If sitting on a clone, unwrap first so the jump distance stays short.
+    if (pos <= 0) jumpTo(n);
+    else if (pos >= n + 1) jumpTo(1);
+    scrollToPos(idx + 1, true);
+  }
+
+  jumpTo(1);
+  paint();
+  window.addEventListener("resize", function () { jumpTo(realIndex() + 1); });
+  window.addEventListener("load", function () { jumpTo(realIndex() + 1); });
+
+  // Auto-advance
+  var timer = null;
+  var hovering = false, touching = false, focused = false, inView = false;
+  var resumeTimer = null;
+  function lbOpen() { return lightbox && !lightbox.hidden; }
+  function canRun() {
+    return !reduceMQ.matches && !hovering && !touching && !focused && inView && !document.hidden && !lbOpen();
+  }
+  function stop() { clearTimeout(timer); timer = null; }
+  function schedule() {
+    stop();
+    if (!canRun()) return;
+    timer = setTimeout(function () {
+      timer = null;
+      if (pos <= 0) jumpTo(n);
+      else if (pos >= n + 1) jumpTo(1);
+      next();
+      schedule();
+    }, DWELL_MS);
+  }
+  function userActed() {
+    stop();
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(schedule, RESUME_MS);
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", function () { if (pos <= 0) jumpTo(n); else if (pos >= n + 1) jumpTo(1); prev(); userActed(); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { if (pos <= 0) jumpTo(n); else if (pos >= n + 1) jumpTo(1); next(); userActed(); });
+
+  slider.addEventListener("mouseenter", function () { hovering = true; stop(); });
+  slider.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+  slider.addEventListener("focusin", function () { focused = true; stop(); });
+  slider.addEventListener("focusout", function (e) { if (slider.contains(e.relatedTarget)) return; focused = false; schedule(); });
+  function touchStart() { touching = true; stop(); clearTimeout(resumeTimer); }
+  function touchEnd() { touching = false; clearTimeout(resumeTimer); resumeTimer = setTimeout(schedule, RESUME_MS); }
+  track.addEventListener("touchstart", touchStart, { passive: true });
+  track.addEventListener("touchend", touchEnd, { passive: true });
+  track.addEventListener("touchcancel", touchEnd, { passive: true });
+  track.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") touchStart(); });
+  window.addEventListener("pointerup", function (e) { if (e.pointerType === "mouse" && touching) touchEnd(); });
+  track.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) userActed(); }, { passive: true });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); nextBtn && nextBtn.click(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn && prevBtn.click(); }
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else schedule(); });
+  if (lightbox) new MutationObserver(function () { if (lbOpen()) stop(); else schedule(); }).observe(lightbox, { attributes: true, attributeFilter: ["hidden"] });
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", schedule);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.35;
+      if (inView) schedule(); else stop();
+    }, { threshold: [0, 0.35, 0.6] }).observe(slider);
+  } else { inView = true; schedule(); }
+})();
