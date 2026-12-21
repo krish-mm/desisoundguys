@@ -2424,6 +2424,26 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
   #call .cta-note { margin: -0.4rem auto 1.5rem; font-size: 1rem; }
 }
 
+/* Where We Play (#areas): same slanted edges + halftone dots as the How it works red band,
+   with more breathing room. Neighbours (#effects above, #gallery below) get a transparent
+   --slant border so their own dot texture runs right under the cut corners. */
+#areas.areas-band.is-red {
+  background:
+    linear-gradient(180deg, rgba(225, 29, 46, 0) 30%, var(--red) 100%),
+    radial-gradient(circle, rgba(0, 0, 0, 0.18) 1.3px, transparent 1.8px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #cf1729 0%, var(--red) 100%);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  margin: calc(var(--slant) * -1) 0;
+  position: relative;
+  z-index: 2;
+  padding: calc(3rem + var(--slant)) 0;
+}
+#effects.lighting-section { border-bottom: var(--slant) solid transparent; background-origin: border-box; }
+#gallery.gallery:not(.page-section) { border-top: var(--slant) solid transparent; background-origin: border-box; }
+@media (max-width: 799px) {
+  #areas.areas-band.is-red { padding: calc(2.25rem + var(--slant)) 0; }
+}
+
 /* Recap sign-off: larger, punchier tagline */
 .post-body .post-tagline {
   margin: 1.75rem 0 0;
