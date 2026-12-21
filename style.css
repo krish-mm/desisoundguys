@@ -419,6 +419,11 @@ h2 + .section-lead, h2 + .accent { margin-top: 0.4rem; }
 .for-djs-inner { display: grid; gap: 1.5rem; }
 .for-djs-inner h2 { margin-bottom: 0; }
 .for-djs-inner .btn { margin-top: 0.75rem; }
+.for-djs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.for-djs-inner .for-djs-actions .btn { margin-top: 0; }
+/* Tighter bottom For DJs red bar */
+.for-djs { padding: 3.5rem 0; }
+@media (max-width: 799px) { .for-djs { padding: 2.75rem 0; } }
 @media (min-width: 800px) { .for-djs-inner { grid-template-columns: 1fr 1fr; align-items: center; } }
 
 .quote-form {
