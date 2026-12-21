@@ -2442,6 +2442,7 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
 #gallery.gallery:not(.page-section) { border-top: var(--slant) solid transparent; background-origin: border-box; }
 @media (max-width: 799px) {
   #areas.areas-band.is-red { padding: calc(2.25rem + var(--slant)) 0; }
+}
 
 /* Touch screens: YouTube/Instagram players load under the card thumbnail so one tap starts playback (iPhone fix).
    The thumbnail passes taps through to the player and fades out once the video plays. */
