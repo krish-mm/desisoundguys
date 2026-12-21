@@ -2460,3 +2460,15 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
 @media (prefers-reduced-motion: reduce) {
   .yt-card.yt-armed .yt-cover, .ig-armed .yt-cover { transition: none; }
 }
+
+/* Recap sign-off: larger, punchier tagline */
+.post-body .post-tagline {
+  margin: 1.75rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 7.4vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+.post-body .post-tagline span { color: var(--red); }
