@@ -2423,3 +2423,15 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
 @media (max-width: 799px) {
   #call .cta-note { margin: -0.4rem auto 1.5rem; font-size: 1rem; }
 }
+
+/* Recap sign-off: larger, punchier tagline */
+.post-body .post-tagline {
+  margin: 1.75rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 7.4vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+.post-body .post-tagline span { color: var(--red); }
