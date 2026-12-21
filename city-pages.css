@@ -1,0 +1,47 @@
+/* City and rental pages: Nashville hub, Nashville services, Birmingham LED wall */
+.city-stats { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.city-stats ul { list-style: none; margin: 0 auto; padding-top: 1.4rem; padding-bottom: 1.4rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); text-align: center; }
+@media (min-width: 800px) { .city-stats ul { grid-template-columns: repeat(4, 1fr); } }
+.city-stats li { margin: 0; display: grid; gap: 0.2rem; }
+.city-stats strong { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; letter-spacing: var(--track-display); color: #fff; }
+.city-stats strong .star { width: 0.7em; height: 0.7em; vertical-align: 0.05em; color: var(--red); }
+.city-stats span { color: var(--muted); font-size: var(--label); }
+.city-venues { margin: 1.5rem 0 0; color: var(--muted); max-width: 46rem; line-height: 1.6; }
+.city-venues strong { color: #fff; }
+.city-quote { margin: 2rem 0 0; padding: 1.4rem 1.5rem; background: var(--card); border-top: 3px solid var(--red); max-width: 48rem; }
+.city-quote blockquote { margin: 0; }
+.city-quote blockquote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.45; }
+.city-quote figcaption { margin-top: 0.8rem; color: var(--muted); font-size: var(--label); }
+.city-checklist { margin: 1rem 0 1.5rem; padding-left: 1.2rem; max-width: 42rem; }
+.city-checklist li { margin: 0.35rem 0; }
+.page-section p.after-steps { margin-top: 1.25rem; }
+.confirm-flag { background: #ffd54a; color: #111; padding: 0.1rem 0.35rem; font-weight: 600; }
+
+/* /nashville/ "Recent Nashville events": even card grid on laptop/desktop (mixed portrait IG + landscape YouTube thumbs). Mobile keeps the list. */
+@media (min-width: 1000px) {
+  .event-picks.event-picks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .event-picks-grid li { display: flex; min-width: 0; }
+  .event-picks-grid a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    align-items: stretch;
+    gap: 0;
+    background: var(--card);
+  }
+  .event-picks-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+  .event-picks-grid img.thumb-right { object-position: 80% center; }
+  .event-picks-grid h3 { margin: 0.85rem 0.9rem 0.25rem; font-size: 1.35rem; line-height: 1.05; }
+  .event-picks-grid a > div { display: flex; flex-direction: column; flex: 1 1 auto; }
+  .event-picks-grid p { margin: auto 0.9rem 0.9rem; }
+  .event-picks-grid a:hover img { opacity: 0.92; }
+}
