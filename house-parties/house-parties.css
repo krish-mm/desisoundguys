@@ -142,3 +142,16 @@
 .hp-card-video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 .hp-build-hero figcaption { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .hp-bg-video { display: none !important; } }
+
+/* Instagram cards in "See it live": official Instagram embed under the thumbnail, tap to play on the page */
+.ig-armed { cursor: default; background: #000; }
+.ig-armed iframe.ig-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; background: #000; }
+.ig-armed .ig-open {
+  position: absolute; z-index: 5; top: 0.55rem; right: 0.55rem;
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.28rem 0.55rem; border-radius: 2px;
+  background: rgba(10, 10, 10, 0.78); color: #fff; text-decoration: none;
+  font-family: var(--display); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.ig-armed .ig-open:hover, .ig-armed .ig-open:focus-visible { background: var(--red); box-shadow: none; }

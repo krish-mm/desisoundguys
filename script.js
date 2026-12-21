@@ -332,14 +332,70 @@ function bindYt(card) {
   card.addEventListener('click', function () {
     if (card.querySelector('iframe')) return;
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.yt + '?autoplay=1&rel=0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
     f.title = card.getAttribute('aria-label');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
     card.innerHTML = '';
     card.appendChild(f);
   });
 }
 document.querySelectorAll('.yt-card').forEach(bindYt);
+
+// Tap-to-play fix for iPhone/iPad (and Safari on Mac, which also blocks autoplay in a freshly created iframe).
+// iOS Safari ignores autoplay=1 inside an iframe that was created after the tap, so the first tap on a
+// YouTube card only swapped the thumbnail for YouTube's own paused player and visitors had to tap again.
+// The player is loaded ahead of time underneath the thumbnail. The thumbnail lets the tap
+// pass through (pointer-events: none), so the tap lands on YouTube's own play button and starts playback.
+// The thumbnail fades out once the player reports that it is playing or buffering.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('button.yt-card[data-yt]'));
+  if (!cards.length) return;
+  var origin = encodeURIComponent(location.origin);
+  function arm(card) {
+    if (card.classList.contains('yt-armed') || card.querySelector('iframe')) return;
+    var cover = document.createElement('span');
+    cover.className = 'yt-cover';
+    cover.setAttribute('aria-hidden', 'true');
+    while (card.firstChild) cover.appendChild(card.firstChild);
+    var f = document.createElement('iframe');
+    f.className = 'yt-frame-pre';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.yt + '?playsinline=1&rel=0&enablejsapi=1&origin=' + origin;
+    f.title = card.getAttribute('aria-label') || 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.addEventListener('load', function () {
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: card.dataset.yt }), '*'); } catch (e) {}
+    });
+    card.appendChild(f);
+    card.appendChild(cover);
+    card.classList.add('yt-armed');
+  }
+  window.addEventListener('message', function (ev) {
+    var host = '';
+    try { host = new URL(ev.origin).hostname; } catch (e) { return; }
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return;
+    var d = ev.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+    if (!d || !d.info || typeof d.info !== 'object') return;
+    var st = d.info.playerState;
+    if (st !== 1 && st !== 3) return; // 1 playing, 3 buffering
+    cards.forEach(function (card) {
+      var f = card.querySelector('iframe.yt-frame-pre');
+      if (f && f.contentWindow === ev.source) card.classList.add('is-playing');
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { arm(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '600px 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(arm);
+  }
+})();
 
 // Effects explained: one detail dialog at a time, built from the matching panel
 (function () {

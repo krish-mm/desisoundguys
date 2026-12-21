@@ -2443,3 +2443,20 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
 @media (max-width: 799px) {
   #areas.areas-band.is-red { padding: calc(2.25rem + var(--slant)) 0; }
 }
+
+/* Touch screens: YouTube/Instagram players load under the card thumbnail so one tap starts playback (iPhone fix).
+   The thumbnail passes taps through to the player and fades out once the video plays. */
+.yt-card.yt-armed .yt-cover,
+.ig-armed .yt-cover { position: absolute; inset: 0; z-index: 4; pointer-events: none; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+.yt-card.yt-armed .yt-cover img,
+.ig-armed .yt-cover img,
+.ig-armed .yt-cover picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-card.yt-armed iframe.yt-frame-pre { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+.yt-card.yt-armed.is-playing .yt-cover,
+.ig-armed.is-playing .yt-cover { opacity: 0; visibility: hidden; }
+.yt-card.yt-armed.is-playing::after,
+.ig-armed.is-playing::after { display: none; }
+.yt-card.yt-armed { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .yt-card.yt-armed .yt-cover, .ig-armed .yt-cover { transition: none; }
+}
