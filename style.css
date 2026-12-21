@@ -2472,3 +2472,47 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
   color: var(--ink);
 }
 .post-body .post-tagline span { color: var(--red); }
+
+/* Where We Play map: live Southeast tour animation */
+.areas-map .areas-dot { animation: areas-dot-breathe 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.areas-sonar { fill: none; stroke: #ffffff; stroke-width: 2.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: areas-sonar 2.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite; animation-delay: var(--t, 0s); }
+.areas-sonar-home { stroke-width: 3.2; }
+.areas-arc, .areas-arc-glow { fill: none; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; animation: areas-arc 8s linear infinite; animation-delay: var(--t, 0s); }
+.areas-arc { stroke: #ffffff; stroke-width: 3; }
+.areas-arc-glow { stroke: #ff4d5e; stroke-width: 9; animation-name: areas-arc-glow; }
+.areas-head { fill: #ffffff; stroke: #e11d2e; stroke-width: 2; opacity: 0; animation: areas-head 8s linear infinite; animation-delay: var(--t, 0s); }
+@keyframes areas-dot-breathe {
+  0%, 100% { opacity: 0.55; }
+  7% { opacity: 1; }
+  28% { opacity: 0.55; }
+}
+@keyframes areas-sonar {
+  0% { transform: scale(0.75); opacity: 0; }
+  10% { opacity: 0.95; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+/* 8s loop: draw 0-2.4s, hold 2.4-3.6s, fade 3.6-4.4s, rest */
+@keyframes areas-arc {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  2% { opacity: 1; }
+  30% { stroke-dashoffset: 0; opacity: 1; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  55%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes areas-arc-glow {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  2% { opacity: 0.55; }
+  30% { stroke-dashoffset: 0; opacity: 0.55; }
+  45% { stroke-dashoffset: 0; opacity: 0.55; }
+  55%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes areas-head {
+  0% { opacity: 0; }
+  2% { opacity: 1; }
+  45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .areas-map .areas-dot, .areas-sonar, .areas-arc, .areas-arc-glow, .areas-head { animation: none; }
+  .areas-anim { display: none; }
+}
