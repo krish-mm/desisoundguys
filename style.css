@@ -2521,3 +2521,19 @@ html.js #gallery.gallery .gallery-more { margin-top: 0.9rem; }
   .areas-map .areas-dot, .areas-sonar, .areas-arc, .areas-arc-glow, .areas-head { animation: none; }
   .areas-anim { display: none; }
 }
+
+/* Two-column footer (Option 1): brand + Birmingham phone, Explore and Social side by side */
+.fm1 .footer-inner { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+.fm1 .fm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+.fm1 .fm-head { margin: 0 0 0.7rem; font-family: var(--display); font-size: 1.05rem; letter-spacing: var(--track-display); color: #fff; }
+.fm1 .fm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.fm1 .fm-list a, .fm1 .socials a { text-decoration: none; color: inherit; }
+.fm1 .fm-list a:hover, .fm1 .socials a:hover { color: var(--red); }
+.fm1 .socials { display: grid; gap: 0.55rem; }
+.fm1 .legal { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+@media (min-width: 800px) {
+  .fm1 .footer-inner { grid-template-columns: 1.4fr 1fr; align-items: start; column-gap: 3rem; }
+  .fm1 .fm-cols { gap: 3.5rem; justify-content: end; grid-template-columns: auto auto; }
+  .fm1 .legal { grid-column: 1 / -1; margin-top: -0.5rem; }
+  .fm1 .footer-inner { row-gap: 1.25rem; }
+}
